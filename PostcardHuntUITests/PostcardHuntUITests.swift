@@ -321,6 +321,20 @@ final class PostcardHuntUITests: XCTestCase {
         ).firstMatch
         XCTAssertTrue(credit.waitForExistence(timeout: 5), "Photo credits should appear below content status")
         snap("34-credits-photos")
+
+        let privacyHeading = app.staticTexts["PRIVACY & SUPPORT"]
+        for _ in 0..<16 where !privacyHeading.isHittable {
+            app.swipeUp()
+            Thread.sleep(forTimeInterval: 0.35)
+        }
+        XCTAssertTrue(privacyHeading.isHittable, "Privacy & support section should be reachable in Credits")
+        let privacyLink = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Privacy policy")).firstMatch
+        let supportLink = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Support")).firstMatch
+        XCTAssertTrue(privacyLink.waitForExistence(timeout: 5), "Missing privacy policy link")
+        XCTAssertTrue(supportLink.waitForExistence(timeout: 5), "Missing support link")
+        snap("35-credits-privacy")
     }
 
 

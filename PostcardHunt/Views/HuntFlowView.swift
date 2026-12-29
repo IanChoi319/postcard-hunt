@@ -27,7 +27,9 @@ struct HuntFlowView: View {
         trail.stops[min(index, trail.stops.count - 1)]
     }
 
-    /// Uses the current (remote or bundled) reference photo as a sample shot.
+    #if DEBUG
+    /// Simulator/testing convenience only. Not compiled into Release builds,
+    /// so App Store users and reviewers use the camera or their photo library.
     private func loadSamplePhoto() {
         Task {
             if let image = await content.loadImage(named: stop.imageName) {
@@ -35,6 +37,7 @@ struct HuntFlowView: View {
             }
         }
     }
+    #endif
 
     private var isCompleted: Bool {
         store.isCompleted(stop)
@@ -111,7 +114,9 @@ struct HuntFlowView: View {
                 Button("Take a photo") { showCamera = true }
             }
             Button("Choose from library") { showLibrary = true }
+            #if DEBUG
             Button("Use sample photo") { loadSamplePhoto() }
+            #endif
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("Find the view, then capture your own version of the postcard.")
@@ -186,11 +191,13 @@ struct HuntFlowView: View {
                 } label: {
                     Label("Add or change photo", systemImage: "camera")
                 }
+                #if DEBUG
                 Button {
                     loadSamplePhoto()
                 } label: {
                     Label("Use sample photo", systemImage: "photo")
                 }
+                #endif
             } label: {
                 Image(systemName: "ellipsis")
                     .font(.system(size: 15, weight: .bold))

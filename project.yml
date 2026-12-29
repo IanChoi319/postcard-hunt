@@ -15,6 +15,10 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_STYLE: Automatic
+    # Paid Apple Developer team (it already holds the App Store distribution
+    # profile for MaeNi). Change this if you want a different team for
+    # Postcard Hunt — or pick the team in Xcode > Signing & Capabilities.
+    DEVELOPMENT_TEAM: KFF8Y4M8J5
     ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
 
@@ -38,6 +42,8 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        # Only standard HTTPS (GitHub Pages / Apple Maps); exempt from export documentation.
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         ENABLE_PREVIEWS: YES
         ENABLE_TESTABILITY: YES
     scheme:

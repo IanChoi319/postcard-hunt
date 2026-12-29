@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0854EC7AFF2301F1E1B4D994 /* RecapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 551D91AB021758ACF61B5439 /* RecapView.swift */; };
+		0D513B34578F8403665F6340 /* AppStoreReadinessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55461FF94ECDBF406251A635 /* AppStoreReadinessTests.swift */; };
 		1531CB9154FA2F3CFDAA3CC4 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66AD48E7688AB419122EC4C4 /* HomeView.swift */; };
 		1905F4E99D34D817F24B09EF /* TrailStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF0797D2447D8E7D021F28BF /* TrailStoreTests.swift */; };
 		21CB8CB850442F769062D51E /* FillPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 588B64D7105BB77D37983DD8 /* FillPhoto.swift */; };
@@ -26,6 +27,7 @@
 		6D7B9BDE424259C511B45970 /* ContentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D4F1CCAF87058C808879C15 /* ContentStore.swift */; };
 		79E78EF6D56BFDCE4C6796DC /* ContentConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A891F3C70FF7BCBC954476D /* ContentConfig.swift */; };
 		7DBA1F3023D094C34CBCDD50 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3506AE57300A7D24B7B2BBA3 /* RootView.swift */; };
+		A742A832B5119FD567A07E1E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 50E3BE23431579DBF1F53E33 /* PrivacyInfo.xcprivacy */; };
 		B618304578D571AA617B89E8 /* TrailMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05DC41DCB2913E423F445FC0 /* TrailMapView.swift */; };
 		B676C5C92508B0A2C1F4EFFD /* ShareCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3293AC234B3CA5C3A82D85AC /* ShareCardTests.swift */; };
 		BD742F1B0B97B09C1560BEDF /* ContentPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = CACA6DF5D648D28CAF77E42A /* ContentPayload.swift */; };
@@ -65,7 +67,9 @@
 		39EE325C4B892DCACC7E05EE /* PostcardHuntTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PostcardHuntTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3F132D31BF0A1F04C394E69F /* HuntFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HuntFlowView.swift; sourceTree = "<group>"; };
 		467711A6D1E0E603B3143325 /* ContentStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentStoreTests.swift; sourceTree = "<group>"; };
+		50E3BE23431579DBF1F53E33 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		551D91AB021758ACF61B5439 /* RecapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecapView.swift; sourceTree = "<group>"; };
+		55461FF94ECDBF406251A635 /* AppStoreReadinessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreReadinessTests.swift; sourceTree = "<group>"; };
 		588B64D7105BB77D37983DD8 /* FillPhoto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FillPhoto.swift; sourceTree = "<group>"; };
 		59BF2B446D8F7FB93F667C7B /* PostcardHuntUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostcardHuntUITests.swift; sourceTree = "<group>"; };
 		5F8F09E73EEB0A517550CA65 /* TrailDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailDetailView.swift; sourceTree = "<group>"; };
@@ -103,6 +107,7 @@
 			isa = PBXGroup;
 			children = (
 				169793B994DD061F960FF1FB /* Assets.xcassets */,
+				50E3BE23431579DBF1F53E33 /* PrivacyInfo.xcprivacy */,
 				970DB4080C83138A0BB7C75D /* trails.json */,
 			);
 			path = Resources;
@@ -121,6 +126,7 @@
 		352CF43BF93A777E86024441 /* PostcardHuntTests */ = {
 			isa = PBXGroup;
 			children = (
+				55461FF94ECDBF406251A635 /* AppStoreReadinessTests.swift */,
 				467711A6D1E0E603B3143325 /* ContentStoreTests.swift */,
 				3293AC234B3CA5C3A82D85AC /* ShareCardTests.swift */,
 				FF0797D2447D8E7D021F28BF /* TrailStoreTests.swift */,
@@ -289,13 +295,16 @@
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					50E0DAD99F8DC73AC98F136C = {
+						DevelopmentTeam = KFF8Y4M8J5;
 						ProvisioningStyle = Automatic;
 					};
 					BFBC231E6E3DC6309A5FE9DD = {
+						DevelopmentTeam = KFF8Y4M8J5;
 						ProvisioningStyle = Automatic;
 						TestTargetID = D72931ECFCDBFF69B942090C;
 					};
 					D72931ECFCDBFF69B942090C = {
+						DevelopmentTeam = KFF8Y4M8J5;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -327,6 +336,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E95F97FA3205F39A543A8259 /* Assets.xcassets in Resources */,
+				A742A832B5119FD567A07E1E /* PrivacyInfo.xcprivacy in Resources */,
 				349FE7A16BF6597FD9464FE3 /* trails.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -375,6 +385,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0D513B34578F8403665F6340 /* AppStoreReadinessTests.swift in Sources */,
 				5CDC9A77B18689139FC6BF4F /* ContentStoreTests.swift in Sources */,
 				B676C5C92508B0A2C1F4EFFD /* ShareCardTests.swift in Sources */,
 				1905F4E99D34D817F24B09EF /* TrailStoreTests.swift in Sources */,
@@ -442,6 +453,7 @@
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Postcard Hunt";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Postcard Hunt uses your camera to capture a postcard at each trail stop.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Postcard Hunt uses your location to show where you are on the trail and how far the next stop is.";
@@ -501,6 +513,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = en;
+				DEVELOPMENT_TEAM = KFF8Y4M8J5;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -558,6 +571,7 @@
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Postcard Hunt";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Postcard Hunt uses your camera to capture a postcard at each trail stop.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Postcard Hunt uses your location to show where you are on the trail and how far the next stop is.";
@@ -635,6 +649,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = en;
+				DEVELOPMENT_TEAM = KFF8Y4M8J5;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;

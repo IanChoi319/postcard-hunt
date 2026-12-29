@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Postcard Hunt</title>
+  <style>
+    :root { --ink:#143c33; --soft:#5c6b63; --paper:#f6efe1; --card:#fffaf0; --line:#e3d8c3; --orange:#e8623a; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+    .kicker { font: 700 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 2.2px; color: var(--orange); text-transform: uppercase; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(34px, 7vw, 54px); line-height: 1.05; margin: 10px 0 14px; }
+    h2 { font-family: Georgia, serif; font-weight: 500; font-size: 22px; margin: 0 0 8px; }
+    p.lede { color: var(--soft); max-width: 62ch; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; margin-top: 18px; }
+    details { border-top: 1px solid var(--line); padding: 12px 0; }
+    details:first-of-type { border-top: 0; padding-top: 4px; }
+    details:last-of-type { padding-bottom: 4px; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { color: var(--soft); margin: 8px 0 0; }
+    a { color: var(--orange); }
+    code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: #efe6d4; border-radius: 5px; padding: 1px 6px; }
+    footer { margin-top: 30px; font-size: 13px; color: var(--soft); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="kicker">Postcard Hunt · Help</div>
+    <h1>Support</h1>
+    <p class="lede">Stuck on a trail, found a wrong opening time, or want to suggest a neighbourhood? Start here, or email us.</p>
+
+    <div class="card">
+      <h2>Contact</h2>
+      <p>Email <a href="mailto:ianchoi319@icloud.com">ianchoi319@icloud.com</a>. If you're reporting a problem with a stop or photo, include the trail name and a screenshot if you can.</p>
+    </div>
+
+    <div class="card">
+      <h2>Common questions</h2>
+      <details open>
+        <summary>How do stamps work?</summary>
+        <p>At each stop, add a photo — take one with the camera or choose one from your library — and claim the postcard. There's no AI verification; the stamp is yours as soon as you've added the photo. Location is a helpful hint, not a gate, so you can still take part if GPS is patchy.</p>
+      </details>
+      <details>
+        <summary>Why haven't new trails appeared?</summary>
+        <p>Open the app with an internet connection; it checks for updated trail content on launch and when it comes to the foreground. You can also open <strong>Credits &amp; sources → Check for updates</strong>. New trails and copy fixes don't need an app update. If you're offline, the app keeps using the copy already saved on your phone.</p>
+      </details>
+      <details>
+        <summary>The map or distance looks off.</summary>
+        <p>The map uses Apple Maps, and the distance to the next stop is a rough guide rather than turn-by-turn navigation. Tap the stop for its address, or use Apple Maps directions. If a pin or clue is wrong, email us with the stop name.</p>
+      </details>
+      <details>
+        <summary>Camera or photos aren't working.</summary>
+        <p>Check iOS Settings → Postcard Hunt and allow Camera and Photos. The app asks only when you add a postcard photo. If the camera isn't available, choose a photo from your library instead.</p>
+      </details>
+      <details>
+        <summary>How do I reset my postcards?</summary>
+        <p>In the app, open <strong>Stamps</strong> → <strong>Reset all trails</strong>. That removes your stamps and photos from this phone. Deleting the app also removes them.</p>
+      </details>
+      <details>
+        <summary>Where do the photos come from?</summary>
+        <p>Reference photographs come from Wikimedia Commons, used under CC BY, CC BY-SA, CC0 or public domain licences. Each one is credited in the app under <strong>Credits &amp; sources</strong>, with a link to its source and licence. If you own a photo and want it credited differently or removed, email us.</p>
+      </details>
+      <details>
+        <summary>Are the trails guided tours?</summary>
+        <p>No — Postcard Hunt is self-guided. Follow the walking order at your own pace, stay on public paths, and use your judgement near roads, stairs and the harbour. Check opening hours before you travel; places change.</p>
+      </details>
+    </div>
+
+    <footer>Postcard Hunt · <a href="index.html">Home</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/IanChoi319/postcard-hunt">Source on GitHub</a></footer>
+  </main>
+</body>
+</html>

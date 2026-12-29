@@ -15,7 +15,7 @@ struct CreditsView: View {
                             Text("Credits & sources")
                                 .font(PostcardFont.display)
                                 .foregroundStyle(Palette.ink)
-                            Text("Postcard Hunt is a prototype photo-trail app for Hong Kong. The stops are real; the photographs below are used with credit. Check opening hours before you set out.")
+                            Text("Postcard Hunt is a self-guided photo-trail app for Hong Kong. The stops are real; the photographs below are used with credit. Check opening hours before you set out.")
                                 .font(.system(size: 15))
                                 .foregroundStyle(Palette.inkSoft)
                                 .lineSpacing(3)
@@ -46,7 +46,21 @@ struct CreditsView: View {
                                 .lineSpacing(2)
                         }
 
-                        Text("Built with SwiftUI & MapKit · Prototype, December 2026")
+                        VStack(alignment: .leading, spacing: 8) {
+                            Kicker(text: "PRIVACY & SUPPORT")
+                            Text("Your photos and stamps stay on this device, and location is used only on-device to show where you are. No account is needed.")
+                                .font(.system(size: 13))
+                                .foregroundStyle(Palette.inkSoft)
+                                .lineSpacing(2)
+                            HStack(spacing: 16) {
+                                Link("Privacy policy", destination: URL(string: "https://ianchoi319.github.io/postcard-hunt/privacy.html")!)
+                                Link("Support", destination: URL(string: "https://ianchoi319.github.io/postcard-hunt/support.html")!)
+                            }
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(Palette.orange)
+                        }
+
+                        Text("Built with SwiftUI & MapKit · December 2026")
                             .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(Palette.inkSoft)
                             .padding(.top, 4)
