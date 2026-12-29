@@ -1,0 +1,74 @@
+name: PostcardHunt
+options:
+  bundleIdPrefix: com.ianchoi
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "27.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_LANGUAGE: en
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+targets:
+  PostcardHunt:
+    type: application
+    platform: iOS
+    sources:
+      - path: PostcardHunt
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ianchoi.postcardhunt
+        PRODUCT_NAME: PostcardHunt
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Postcard Hunt
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.travel
+        INFOPLIST_KEY_NSCameraUsageDescription: "Postcard Hunt uses your camera to capture a postcard at each trail stop."
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Postcard Hunt uses your location to show where you are on the trail and how far the next stop is."
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Postcard Hunt lets you choose a photo from your library for a postcard."
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        ENABLE_PREVIEWS: YES
+        ENABLE_TESTABILITY: YES
+    scheme:
+      testTargets:
+        - PostcardHuntTests
+        - PostcardHuntUITests
+      gatherCoverageData: true
+
+  PostcardHuntTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: PostcardHuntTests
+    dependencies:
+      - target: PostcardHunt
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ianchoi.postcardhunt.tests
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_NAME: PostcardHuntTests
+
+  PostcardHuntUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: PostcardHuntUITests
+    dependencies:
+      - target: PostcardHunt
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ianchoi.postcardhunt.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_NAME: PostcardHuntUITests
+        TEST_TARGET_NAME: PostcardHunt

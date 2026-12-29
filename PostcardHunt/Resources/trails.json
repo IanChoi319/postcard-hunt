@@ -1,0 +1,798 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29T03:54:55Z",
+  "trails": [
+    {
+      "id": "sham-shui-po-001",
+      "number": 1,
+      "city": "Hong Kong",
+      "title": "Sham Shui Po",
+      "chineseName": "深水埗",
+      "tagline": "Markets, makers and a hill above the city.",
+      "intro": "Start in the noise of the electronics stalls, drift through beads, fabric and new cafés, then climb a small hill for the whole grid in one frame. Eight postcards. One unhurried afternoon.",
+      "distanceKm": 2.3,
+      "durationText": "2–3 hrs",
+      "gradeText": "Easy",
+      "startsAt": "Sham Shui Po MTR",
+      "heroImageName": "hero-shamshuipo",
+      "stampLabel": "SHAM SHUI PO",
+      "tips": [
+        "Shops open late morning. Start around 2pm for good light on Garden Hill.",
+        "Bring water. The last stretch is a short stair climb.",
+        "Ask before photographing people up close. A smile works."
+      ],
+      "stops": [
+        {
+          "id": "apliu",
+          "number": 1,
+          "name": "Apliu Street",
+          "chineseName": "鴨寮街",
+          "kicker": "The everything market",
+          "clue": "Start under the awnings and the hum. Boxes of radios, cables, adapters and gadgets spill onto the pavement.",
+          "why": "Apliu Street is Sham Shui Po's famous open-air electronics market. Stalls sell everything from vintage audio to tiny parts — and half the fun is not knowing what you'll find.",
+          "prompt": "Find a stall that looks like it sells everything. Frame the clutter from kerbside height.",
+          "latitude": 22.3309428,
+          "longitude": 114.1610268,
+          "imageName": "stop-apliu"
+        },
+        {
+          "id": "peihomarket",
+          "number": 2,
+          "name": "Pei Ho Street Market",
+          "chineseName": "北河街街市",
+          "kicker": "The everyday market",
+          "clue": "Turn into the wet market. Listen for cleavers, look for crates of fruit and things you can't name.",
+          "why": "Pei Ho Street is where the neighbourhood shops for dinner: vegetables stacked in crates, dried seafood, noodles and tiny eateries wedged between stalls.",
+          "prompt": "Photograph the most colourful display you can find.",
+          "latitude": 22.3292876,
+          "longitude": 114.1609909,
+          "imageName": "stop-peihomarket"
+        },
+        {
+          "id": "yuchau",
+          "number": 3,
+          "name": "Yu Chau Street",
+          "chineseName": "汝州街",
+          "kicker": "The bead street",
+          "clue": "Look for windows that glitter. Beads, buttons, ribbons, rhinestones — a whole street of small, bright things.",
+          "why": "Yu Chau Street — Bead Street — is lined with shops selling beads, trims and craft supplies. Even if you're not making anything, the walls of colour are the point.",
+          "prompt": "Find a shopfront that looks like a treasure chest. Get close and shoot the pattern.",
+          "latitude": 22.3297157,
+          "longitude": 114.1617373,
+          "imageName": "stop-yuchau"
+        },
+        {
+          "id": "tainan",
+          "number": 4,
+          "name": "Tai Nan Street",
+          "chineseName": "大南街",
+          "kicker": "Old shopfronts, new ideas",
+          "clue": "The old shophouses suddenly smell of coffee and leather. Look for a new idea in an old doorway.",
+          "why": "Tai Nan Street is where Sham Shui Po's older streets meet its newer creative scene — independent cafés, leather workshops and small design studios.",
+          "prompt": "Shoot the contrast: an old sign or doorway beside a new café.",
+          "latitude": 22.3290707,
+          "longitude": 114.160837,
+          "imageName": "stop-tainan"
+        },
+        {
+          "id": "namcheong",
+          "number": 5,
+          "name": "Nam Cheong Street",
+          "chineseName": "南昌街",
+          "kicker": "The fabric row",
+          "clue": "Bolts of cloth lean in doorways. Tailors, rolls of linen and stacks of pattern paper to the ceiling.",
+          "why": "Nam Cheong Street is one of Hong Kong's fabric streets — textile shops, trims and tailors that have supplied designers and neighbourhood sewists for years.",
+          "prompt": "Frame a wall of fabric. Ask first if you want a hand in the shot.",
+          "latitude": 22.32711,
+          "longitude": 114.160261,
+          "imageName": "stop-namcheong"
+        },
+        {
+          "id": "jccac",
+          "number": 6,
+          "name": "JCCAC",
+          "chineseName": "賽馬會創意藝術中心",
+          "kicker": "The artists' factory",
+          "clue": "Leave the street noise behind and step into a former factory courtyard. Look for open studio doors and flyers.",
+          "why": "The Jockey Club Creative Arts Centre is a former factory turned working arts centre, with studios, galleries and small shows around a quiet courtyard. Not every door is open — that's part of the hunt.",
+          "prompt": "Find a poster, artwork or studio detail that catches your eye. Shoot it in its setting.",
+          "latitude": 22.3347536,
+          "longitude": 114.1656044,
+          "imageName": "stop-jccac"
+        },
+        {
+          "id": "meiho",
+          "number": 7,
+          "name": "Mei Ho House",
+          "chineseName": "美荷樓",
+          "kicker": "The house on the hill",
+          "clue": "Climb towards the old resettlement block. Its corridors hold the story of how this neighbourhood lived.",
+          "why": "Mei Ho House opened in 1954, one of the first resettlement blocks after the Shek Kip Mei fire. Today it is a museum and youth hostel about the making of modern Sham Shui Po.",
+          "prompt": "Photograph one old window, balcony or corridor detail.",
+          "latitude": 22.3340294,
+          "longitude": 114.1637077,
+          "imageName": "stop-meiho"
+        },
+        {
+          "id": "gardenhill",
+          "number": 8,
+          "name": "Garden Hill",
+          "chineseName": "嘉頓山",
+          "kicker": "The last postcard",
+          "clue": "Take the steps up behind Mei Ho House. Keep climbing until the whole grid of streets opens below you.",
+          "why": "Garden Hill is a short climb with a huge payoff: rooftops, towers and the harbour in the distance. It's the quiet exhale at the end of the walk — especially at golden hour.",
+          "prompt": "Get the city grid in one frame from the top. Wait for the light.",
+          "latitude": 22.3358077,
+          "longitude": 114.163862,
+          "imageName": "stop-gardenhill"
+        }
+      ],
+      "credits": [
+        {
+          "id": "apliu",
+          "imageName": "stop-apliu",
+          "subject": "Apliu Street",
+          "author": "Wing1990hk",
+          "license": "CC BY 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Apliu_Street_201506.jpg"
+        },
+        {
+          "id": "peihomarket",
+          "imageName": "stop-peihomarket",
+          "subject": "Pei Ho Street Market",
+          "author": "Wing1990hk",
+          "license": "CC BY 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Pei_Ho_Street_201506.jpg"
+        },
+        {
+          "id": "yuchau",
+          "imageName": "stop-yuchau",
+          "subject": "Yu Chau Street",
+          "author": "Wing1990hk",
+          "license": "CC BY 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Yu_Chau_Street_201506.jpg"
+        },
+        {
+          "id": "tainan",
+          "imageName": "stop-tainan",
+          "subject": "Tai Nan Street",
+          "author": "Exploringlife",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Tai_Nan_Street_(blue_sky).jpg"
+        },
+        {
+          "id": "namcheong",
+          "imageName": "stop-namcheong",
+          "subject": "Nam Cheong Street",
+          "author": "Wing1990hk",
+          "license": "CC BY 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Nam_Cheong_Street_Sham_Shui_Po_Section_2015.jpg"
+        },
+        {
+          "id": "jccac",
+          "imageName": "stop-jccac",
+          "subject": "JCCAC",
+          "author": "WiNG",
+          "license": "CC BY 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:The_Jockey_Club_Creative_Arts_Centre_2009.jpg"
+        },
+        {
+          "id": "meiho",
+          "imageName": "stop-meiho",
+          "subject": "Mei Ho House",
+          "author": "姒姓賢寧",
+          "license": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Mei_Ho_House_in_2024.jpg"
+        },
+        {
+          "id": "gardenhill",
+          "imageName": "stop-gardenhill",
+          "subject": "Garden Hill",
+          "author": "Samsui",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Garden_hill_2017.jpg"
+        },
+        {
+          "id": "hero-shamshuipo",
+          "imageName": "hero-shamshuipo",
+          "subject": "Sham Shui Po cover",
+          "author": "WiNG",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:HK_Sham_Shui_Po_2009.jpg"
+        }
+      ]
+    },
+    {
+      "id": "central-sheung-wan-002",
+      "number": 2,
+      "city": "Hong Kong",
+      "title": "Central & Sheung Wan",
+      "chineseName": "中環・上環",
+      "tagline": "Stone steps, old trades and new ideas.",
+      "intro": "Start at a Bauhaus market, climb the granite steps, and end at a red-brick hall by the tram tracks. Eight postcards across Hong Kong's oldest quarter — where old trades and new ideas share the same street.",
+      "distanceKm": 2.1,
+      "durationText": "2–3 hrs",
+      "gradeText": "Steps",
+      "startsAt": "Central MTR",
+      "heroImageName": "stop-csw-westernmarket",
+      "stampLabel": "CENTRAL",
+      "tips": [
+        "Steps and slopes are part of the route — wear shoes with grip.",
+        "Tai Kwun and PMQ are good places for a break; check opening hours before you go.",
+        "Man Mo Temple is a working place of worship — keep your voice low and ask before photographing anyone.",
+        "Best light: late afternoon on Hollywood Road."
+      ],
+      "stops": [
+        {
+          "id": "csw-centralmarket",
+          "number": 1,
+          "name": "Central Market",
+          "chineseName": "中環街市",
+          "kicker": "The old market",
+          "clue": "Start at the long Bauhaus building with the big windows. It has sold fish and vegetables, and now it sells coffee.",
+          "why": "Central Market is the city's first wet market and one of Hong Kong's few surviving Bauhaus market buildings. Restored and reopened, it now mixes food, shops and exhibitions under the old concrete frame.",
+          "prompt": "Shoot the long horizontal windows from across the road, with a tram if one passes.",
+          "latitude": 22.28382778,
+          "longitude": 114.15541944,
+          "imageName": "stop-csw-centralmarket"
+        },
+        {
+          "id": "csw-pottinger",
+          "number": 2,
+          "name": "Pottinger Street",
+          "chineseName": "石板街",
+          "kicker": "The stone slabs",
+          "clue": "Find the uneven granite steps climbing between the towers. Look up — the street keeps going.",
+          "why": "Pottinger Street is also called Stone Slabs Street, for its rough granite steps. It has been a shortcut through Central since the 19th century, and a favourite of photographers.",
+          "prompt": "Get low on the steps and shoot upwards; include feet or a silhouette in the frame.",
+          "latitude": 22.2833,
+          "longitude": 114.15589,
+          "imageName": "stop-csw-pottinger"
+        },
+        {
+          "id": "csw-taikwun",
+          "number": 3,
+          "name": "Tai Kwun",
+          "chineseName": "大館",
+          "kicker": "The old compound",
+          "clue": "Pass through the gate into a courtyard where red-brick police blocks meet a modern gallery.",
+          "why": "Tai Kwun is the former Central Police Station compound — now a centre for art, heritage and performance. The old barracks, prison and magistracy sit together around open squares.",
+          "prompt": "Photograph a corner where an old stone wall meets new glass or steel.",
+          "latitude": 22.2813,
+          "longitude": 114.154,
+          "imageName": "stop-csw-taikwun"
+        },
+        {
+          "id": "csw-pmq",
+          "number": 4,
+          "name": "PMQ",
+          "chineseName": "元創方",
+          "kicker": "The design quarters",
+          "clue": "Climb to the old police married quarters. The staircases now lead to studios, small shops and design exhibitions.",
+          "why": "PMQ is the former Police Married Quarters, turned into a design hub. The two old blocks still have their balconies — now they hold independent designers and makers.",
+          "prompt": "Find a shop window or stairwell that feels like someone's studio. Frame it with the old corridors.",
+          "latitude": 22.283354,
+          "longitude": 114.151862,
+          "imageName": "stop-csw-pmq"
+        },
+        {
+          "id": "csw-graham",
+          "number": 5,
+          "name": "Graham Street Market",
+          "chineseName": "嘉咸街市集",
+          "kicker": "The old street market",
+          "clue": "Step back into the street. Crates, canvas awnings and boxes of greens: the market is still doing its job.",
+          "why": "Graham Street Market is one of Hong Kong's oldest continuously running street markets. It is not a set piece — it is a working market, loud and full of colour.",
+          "prompt": "Shoot a stall's display from a respectful distance; ask first if you want a close portrait.",
+          "latitude": 22.28278,
+          "longitude": 114.15326,
+          "imageName": "stop-csw-graham"
+        },
+        {
+          "id": "csw-catstreet",
+          "number": 6,
+          "name": "Cat Street",
+          "chineseName": "摩羅上街",
+          "kicker": "The antique lane",
+          "clue": "Follow the slope to a narrow lane of antique stalls. Look for old tins, posters, jade and small treasures.",
+          "why": "Upper Lascar Row — Cat Street — is known for its antique and curio stalls. It is the kind of street where things that belonged to someone else's life are laid out on a table.",
+          "prompt": "Find a stall that looks like a cabinet of curiosities. Get close to the objects — ask before photographing a vendor.",
+          "latitude": 22.284812,
+          "longitude": 114.149759,
+          "imageName": "stop-csw-catstreet"
+        },
+        {
+          "id": "csw-manmo",
+          "number": 7,
+          "name": "Man Mo Temple",
+          "chineseName": "文武廟",
+          "kicker": "The incense hall",
+          "clue": "The air turns sweet and smoky. Look up at the giant incense coils hanging from the ceiling.",
+          "why": "Built in 1847, Man Mo Temple on Hollywood Road honours the gods of literature and war. Its dark interior and hanging incense coils are one of the most distinctive rooms in the city.",
+          "prompt": "Photograph the incense coils from below — step to the side so you don't block anyone.",
+          "latitude": 22.283982,
+          "longitude": 114.150239,
+          "imageName": "stop-csw-manmo"
+        },
+        {
+          "id": "csw-westernmarket",
+          "number": 8,
+          "name": "Western Market",
+          "chineseName": "西港城",
+          "kicker": "The red-brick hall",
+          "clue": "Walk downhill to the tram tracks and a red-brick building with a corner tower. This is the oldest surviving market building in Hong Kong.",
+          "why": "Western Market's current building dates from 1906 and is one of Hong Kong's oldest market buildings. Its Edwardian brickwork and arches look like they wandered in from another century.",
+          "prompt": "Shoot the red brick and arched windows from across the street. Wait for a tram to pass.",
+          "latitude": 22.28723,
+          "longitude": 114.1504,
+          "imageName": "stop-csw-westernmarket"
+        }
+      ],
+      "credits": [
+        {
+          "id": "csw-centralmarket",
+          "imageName": "stop-csw-centralmarket",
+          "subject": "Central Market",
+          "author": "Wing1990hk",
+          "license": "CC BY 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Central_Market_201506.jpg"
+        },
+        {
+          "id": "csw-pottinger",
+          "imageName": "stop-csw-pottinger",
+          "subject": "Pottinger Street",
+          "author": "Terence",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Pottinger_Street.JPG"
+        },
+        {
+          "id": "csw-taikwun",
+          "imageName": "stop-csw-taikwun",
+          "subject": "Tai Kwun",
+          "author": "SH6188",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Tai_Kwun_(1).jpg"
+        },
+        {
+          "id": "csw-pmq",
+          "imageName": "stop-csw-pmq",
+          "subject": "PMQ",
+          "author": "Wpcpey",
+          "license": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:PMQ_Overview_201510.jpg"
+        },
+        {
+          "id": "csw-graham",
+          "imageName": "stop-csw-graham",
+          "subject": "Graham Street Market",
+          "author": "TangHon",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:HK_Graham_Street_3.jpg"
+        },
+        {
+          "id": "csw-catstreet",
+          "imageName": "stop-csw-catstreet",
+          "subject": "Cat Street",
+          "author": "Wpcpey",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Upper_Lascar_Row_view_201705.jpg"
+        },
+        {
+          "id": "csw-manmo",
+          "imageName": "stop-csw-manmo",
+          "subject": "Man Mo Temple",
+          "author": "Richard Mortel",
+          "license": "CC BY 2.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Man_Mo_Temple,_1847-62,_Sheung_Wan,_Hong_Kong_(17)_(32748033042).jpg"
+        },
+        {
+          "id": "csw-westernmarket",
+          "imageName": "stop-csw-westernmarket",
+          "subject": "Western Market",
+          "author": "WiNG",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Western_Market_Overview_201008.jpg"
+        }
+      ]
+    },
+    {
+      "id": "yau-ma-tei-jordan-003",
+      "number": 3,
+      "city": "Hong Kong",
+      "title": "Yau Ma Tei & Jordan",
+      "chineseName": "油麻地・佐敦",
+      "tagline": "Night markets, jade stalls and a 1950s lunch.",
+      "intro": "Start with fruit crates and an old theatre, pass incense and a milk-tea booth, browse the jade stalls and end at an art-house cinema. Eight postcards from the working heart of Kowloon.",
+      "distanceKm": 1.9,
+      "durationText": "2–3 hrs",
+      "gradeText": "Flat",
+      "startsAt": "Yau Ma Tei MTR",
+      "heroImageName": "stop-ymt-templestreet",
+      "stampLabel": "YAU MA TEI",
+      "tips": [
+        "The fruit market is busiest late at night and early morning — visit in daylight for calmer photos.",
+        "Temple Street comes alive after dark — come back after the trail for round two.",
+        "Temples are living places of worship. Dress respectfully and ask before photographing faces.",
+        "Mido Café is small and popular; buy a drink if you want to photograph inside.",
+        "The Jade Market is a daytime stop — roughly 9am to 6pm — at 251 Shanghai Street. Check hours before you go."
+      ],
+      "stops": [
+        {
+          "id": "ymt-theatre",
+          "number": 1,
+          "name": "Yau Ma Tei Theatre",
+          "chineseName": "油麻地戲院",
+          "kicker": "The old theatre",
+          "clue": "Start at the pale curved building on the corner. Its old canopy has watched Waterloo Road for a century.",
+          "why": "Yau Ma Tei Theatre is the only remaining pre-war theatre in Kowloon and was once the largest in the district. Restored and now a venue for Cantonese opera, it still holds the corner like a stage set.",
+          "prompt": "Shoot the old theatre sign and curved corner from across the road.",
+          "latitude": 22.312436,
+          "longitude": 114.169187,
+          "imageName": "stop-ymt-theatre"
+        },
+        {
+          "id": "ymt-fruitmarket",
+          "number": 2,
+          "name": "Yau Ma Tei Fruit Market",
+          "chineseName": "油麻地果欄",
+          "kicker": "The fruit market",
+          "clue": "Look for painted signs, stacked crates and lorries. This market works while the city sleeps.",
+          "why": "The Yau Ma Tei Wholesale Fruit Market is a working produce market — a cluster of old shophouses and painted signboards that comes alive while the city sleeps.",
+          "prompt": "Frame a stack of fruit crates or a hand-painted sign — no need to enter the working area.",
+          "latitude": 22.3122,
+          "longitude": 114.1682,
+          "imageName": "stop-ymt-fruitmarket"
+        },
+        {
+          "id": "ymt-tinhau",
+          "number": 3,
+          "name": "Tin Hau Temple",
+          "chineseName": "油麻地天后廟",
+          "kicker": "The temple square",
+          "clue": "Cross to the open square where an old temple gate faces the street. Step in and look up.",
+          "why": "Yau Ma Tei's Tin Hau Temple has stood here since the 19th century, when this part of Kowloon still met the sea. The temple and its open square remain the neighbourhood's living room.",
+          "prompt": "Shoot the temple gate from the square — or the sunlight on the roof.",
+          "latitude": 22.3099136,
+          "longitude": 114.1706942,
+          "imageName": "stop-ymt-tinhau"
+        },
+        {
+          "id": "ymt-mido",
+          "number": 4,
+          "name": "Mido Café",
+          "chineseName": "美都餐室",
+          "kicker": "The old café",
+          "clue": "Look for the corner café with old tiles and a curved balcony. Step in for a milk tea if you like.",
+          "why": "Mido Café has served Temple Street since the 1950s. Its booths, tiled walls and tall windows look straight onto the old public square.",
+          "prompt": "Photograph the window seat, a milk tea or the old tiled wall from your table.",
+          "latitude": 22.31024,
+          "longitude": 114.17032,
+          "imageName": "stop-ymt-mido"
+        },
+        {
+          "id": "ymt-templestreet",
+          "number": 5,
+          "name": "Temple Street",
+          "chineseName": "廟街",
+          "kicker": "The night market",
+          "clue": "At dusk the stalls open and the street glows. Look for lights, bargain signs and the old gate.",
+          "why": "Temple Street is Hong Kong's best-known night market — a long strip of stalls, fortune tellers and food. The street changes completely after dark.",
+          "prompt": "Find a sign that lights up against the evening sky, and frame it with the crowd.",
+          "latitude": 22.30589,
+          "longitude": 114.16987,
+          "imageName": "stop-ymt-templestreet"
+        },
+        {
+          "id": "ymt-shanghai",
+          "number": 6,
+          "name": "Shanghai Street",
+          "chineseName": "上海街",
+          "kicker": "The old trades",
+          "clue": "A long, straight street of old shopfronts. Look for knives, pots of honey, tinware and hand-painted signs.",
+          "why": "Shanghai Street runs through Jordan, Yau Ma Tei and Mong Kok, and is one of the best places to see traditional trades still working at street level.",
+          "prompt": "Find a shopfront with hand-painted lettering or stacked wares. Shoot the whole facade.",
+          "latitude": 22.30647,
+          "longitude": 114.16959,
+          "imageName": "stop-ymt-shanghai"
+        },
+        {
+          "id": "ymt-jade",
+          "number": 7,
+          "name": "Jade Market",
+          "chineseName": "油麻地玉器市場",
+          "kicker": "The jade market",
+          "clue": "Look for the red gateway beneath the blue hoarding on Shanghai Street. Inside, rows of stalls are packed with jade bangles, pendants and carved stone.",
+          "why": "The Jade Market has been the centre of Hong Kong's jade trade since the hawker bazaar opened on Kansu Street in 1984. In 2020 it moved into a temporary home at 251 Shanghai Street for the Central Kowloon Route works — the stalls, the bargaining and the trays of bangles are still all here.",
+          "prompt": "Shoot the red gateway or a tray of jade bangles — and ask before photographing stallholders.",
+          "latitude": 22.3091308,
+          "longitude": 114.1699474,
+          "imageName": "stop-ymt-jade"
+        },
+        {
+          "id": "ymt-broadway",
+          "number": 8,
+          "name": "Broadway Cinematheque",
+          "chineseName": "百老匯電影中心",
+          "kicker": "The art-house",
+          "clue": "End at a white building above a little plaza. This is an independent cinema with a bookshop and a café.",
+          "why": "Broadway Cinematheque has screened independent and world cinema above Prosperous Garden since the 1990s. The cinema, bookshop and café make a quiet ending to a loud street.",
+          "prompt": "Photograph the poster wall or the old cinema sign.",
+          "latitude": 22.310701,
+          "longitude": 114.168924,
+          "imageName": "stop-ymt-broadway"
+        }
+      ],
+      "credits": [
+        {
+          "id": "ymt-theatre",
+          "imageName": "stop-ymt-theatre",
+          "subject": "Yau Ma Tei Theatre",
+          "author": "Chong Fat",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:HK_YaumatiTheatre_2012.JPG"
+        },
+        {
+          "id": "ymt-fruitmarket",
+          "imageName": "stop-ymt-fruitmarket",
+          "subject": "Yau Ma Tei Fruit Market",
+          "author": "Wpcpey",
+          "license": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Wholesale_Fruit_Market_202005.jpg"
+        },
+        {
+          "id": "ymt-tinhau",
+          "imageName": "stop-ymt-tinhau",
+          "subject": "Tin Hau Temple",
+          "author": "Bryan Allison",
+          "license": "CC BY-SA 2.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Front_of_Tin_Hau_Temple.jpg"
+        },
+        {
+          "id": "ymt-mido",
+          "imageName": "stop-ymt-mido",
+          "subject": "Mido Café",
+          "author": "Wpcpey",
+          "license": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Mido_Cafe_202011.jpg"
+        },
+        {
+          "id": "ymt-templestreet",
+          "imageName": "stop-ymt-templestreet",
+          "subject": "Temple Street",
+          "author": "hkgalbert",
+          "license": "CC0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:GateOfTempleInHongKong.jpg"
+        },
+        {
+          "id": "ymt-shanghai",
+          "imageName": "stop-ymt-shanghai",
+          "subject": "Shanghai Street",
+          "author": "Benson Kua",
+          "license": "CC BY-SA 2.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Shanghai_Street_2009.jpg"
+        },
+        {
+          "id": "ymt-jade",
+          "imageName": "stop-ymt-jade",
+          "subject": "Jade Market",
+          "author": "FONO 25 RUOQWM SAXM",
+          "license": "CC0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E4%B8%8A%E6%B5%B7%E8%A1%97_Shanghai_Street_%E7%8E%89%E5%99%A8%E5%B8%82%E5%A0%B4_Jade_Market_January_2025_R12S_01.jpg"
+        },
+        {
+          "id": "ymt-broadway",
+          "imageName": "stop-ymt-broadway",
+          "subject": "Broadway Cinematheque",
+          "author": "Tksteven",
+          "license": "CC BY 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Broadway_Cinematheque_2013.JPG"
+        }
+      ]
+    },
+    {
+      "id": "kowloon-city-004",
+      "number": 4,
+      "city": "Hong Kong",
+      "title": "Kowloon City",
+      "chineseName": "九龍城",
+      "tagline": "Walled-city stories, Thai flavours and a harbour park.",
+      "intro": "Start at a temple older than the streets around it, walk through a garden built on the ruins of a walled city, taste Little Thailand, then follow the old airport road to a harbour park built on a former island. Seven postcards from the most layered corner of Kowloon.",
+      "distanceKm": 2.8,
+      "durationText": "2–3 hrs",
+      "gradeText": "Flat",
+      "startsAt": "Sung Wong Toi MTR",
+      "heroImageName": "stop-kcc-walledcity",
+      "stampLabel": "KOWLOON CITY",
+      "tips": [
+        "Kowloon City is best explored hungry. Leave time for a Thai lunch or a bakery stop.",
+        "The walled-city park is free and open daily; early morning is the quietest.",
+        "Remember this was once the approach to Kai Tak airport — look up as you walk.",
+        "Hau Wong Temple is an active place of worship; be respectful inside.",
+        "Hoi Sham Park is the harbour ending — look for the Fishtail Rock preserved from the old island."
+      ],
+      "stops": [
+        {
+          "id": "kcc-hauwong",
+          "number": 1,
+          "name": "Hau Wong Temple",
+          "chineseName": "侯王廟",
+          "kicker": "The old temple",
+          "clue": "Start at the red-roofed temple on Junction Road. Its stone lions guard a story older than the city around it.",
+          "why": "Kowloon City's Hau Wong Temple is one of the oldest temples in the area, with origins said to reach back to the Qing dynasty. Its decorated roof and quiet courtyard make a calm first postcard.",
+          "prompt": "Shoot the temple roof or the stone lions from across the entrance.",
+          "latitude": 22.3326192,
+          "longitude": 114.1875065,
+          "imageName": "stop-kcc-hauwong"
+        },
+        {
+          "id": "kcc-stonehouses",
+          "number": 2,
+          "name": "Stone Houses Family Garden",
+          "chineseName": "石屋家園",
+          "kicker": "The stone houses",
+          "clue": "Find the low grey-stone house behind the trees. It looks like a village that survived the city.",
+          "why": "The Stone Houses Family Garden at 133 Junction Road preserves a cluster of granite pre-war and post-war houses and a small garden. It's a rare surviving piece of old Kowloon City life.",
+          "prompt": "Frame the stone wall and the trees together; keep people in the distance.",
+          "latitude": 22.33305556,
+          "longitude": 114.18694444,
+          "imageName": "stop-kcc-stonehouses"
+        },
+        {
+          "id": "kcc-walledcity",
+          "number": 3,
+          "name": "Kowloon Walled City Park",
+          "chineseName": "九龍寨城公園",
+          "kicker": "The walled city",
+          "clue": "Step into the green garden and look for the old yamen, stone plaques and narrow lanes of trees.",
+          "why": "Kowloon Walled City Park was built on the site of the old Kowloon Walled City, once one of the most densely packed places on earth. The yamen and South Gate remnants are what's left of it.",
+          "prompt": "Photograph a doorway or a garden path that hides the city behind it.",
+          "latitude": 22.33194444,
+          "longitude": 114.19,
+          "imageName": "stop-kcc-walledcity"
+        },
+        {
+          "id": "kcc-market",
+          "number": 4,
+          "name": "Kowloon City Market",
+          "chineseName": "九龍城街市",
+          "kicker": "The cooked food centre",
+          "clue": "Climb the stairs above the wet market. The cooked food centre is full of stalls, steam and lunchtime chatter.",
+          "why": "Kowloon City Market is the neighbourhood's everyday market — and upstairs is a cooked food centre where the city comes to eat. It's a good place to pause for lunch.",
+          "prompt": "Shoot your lunch or the busy stalls from your table.",
+          "latitude": 22.329817,
+          "longitude": 114.18903,
+          "imageName": "stop-kcc-market"
+        },
+        {
+          "id": "kcc-littlethailand",
+          "number": 5,
+          "name": "Little Thailand",
+          "chineseName": "小泰國",
+          "kicker": "Little Thailand",
+          "clue": "Walk down Nam Kok Road and look for Thai shop signs, spices, snacks and restaurants.",
+          "why": "Kowloon City is home to one of Hong Kong's largest Thai communities. Around South Wall Road and Nam Kok Road, Thai grocers, bakeries and restaurants sit beside old Cantonese shops.",
+          "prompt": "Photograph a shop sign with Thai and Chinese lettering side by side.",
+          "latitude": 22.329746,
+          "longitude": 114.189874,
+          "imageName": "stop-kcc-littlethailand"
+        },
+        {
+          "id": "kcc-sungwongtoi",
+          "number": 6,
+          "name": "Sung Wong Toi Garden",
+          "chineseName": "宋王臺花園",
+          "kicker": "The Song dynasty stone",
+          "clue": "Find the old stone inscription standing in the garden. It was once the top of a hill.",
+          "why": "Sung Wong Toi is a Song-dynasty relic — the remaining portion of a giant boulder now set in a small garden. It is one of the oldest historical markers in Kowloon.",
+          "prompt": "Frame the stone against the trees; keep the inscription readable.",
+          "latitude": 22.325116,
+          "longitude": 114.189418,
+          "imageName": "stop-kcc-sungwongtoi"
+        },
+        {
+          "id": "kcc-hoisham",
+          "number": 7,
+          "name": "Hoi Sham Park",
+          "chineseName": "海心公園",
+          "kicker": "The last postcard",
+          "clue": "End by the harbour at a park built on a former island. Look for the big weathered rocks and the pavilion by the water.",
+          "why": "Hoi Sham Park was built on Hoi Sham Island, a rocky islet in Kowloon Bay. Land reclamation in the 1960s joined it to To Kwa Wan, and in 1972 the island became a park. Its famous Fishtail Rock and Hoi Sham Rock were kept — look out for them as you walk in.",
+          "prompt": "Photograph the Fishtail Rock and the pavilion against the harbour.",
+          "latitude": 22.314813,
+          "longitude": 114.192072,
+          "imageName": "stop-kcc-hoisham"
+        }
+      ],
+      "credits": [
+        {
+          "id": "kcc-hauwong",
+          "imageName": "stop-kcc-hauwong",
+          "subject": "Hau Wong Temple",
+          "author": "Chong Fat",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:HK_HauWongTemple_Front.JPG"
+        },
+        {
+          "id": "kcc-stonehouses",
+          "imageName": "stop-kcc-stonehouses",
+          "subject": "Stone Houses Family Garden",
+          "author": "Wpcpey",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Stone_Houses_Family_Garden_2018.jpg"
+        },
+        {
+          "id": "kcc-walledcity",
+          "imageName": "stop-kcc-walledcity",
+          "subject": "Kowloon Walled City Park",
+          "author": "Wpcpey",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Overview_201807.jpg"
+        },
+        {
+          "id": "kcc-market",
+          "imageName": "stop-kcc-market",
+          "subject": "Kowloon City Market",
+          "author": "Exploringlife",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Kowloon_City_Municipal_Services_Building_(full_view).jpg"
+        },
+        {
+          "id": "kcc-littlethailand",
+          "imageName": "stop-kcc-littlethailand",
+          "subject": "Little Thailand",
+          "author": "姒姓賢寧",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Nam_Kok_Road,_Kowloon_City_in_June_2023.jpg"
+        },
+        {
+          "id": "kcc-sungwongtoi",
+          "imageName": "stop-kcc-sungwongtoi",
+          "subject": "Sung Wong Toi Garden",
+          "author": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Sung_Wong_Toi_stele_(20181204114442).jpg"
+        },
+        {
+          "id": "kcc-hoisham",
+          "imageName": "stop-kcc-hoisham",
+          "subject": "Hoi Sham Park",
+          "author": "Wing1990hk",
+          "license": "CC BY 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Hoi_Sham_Park_Rock_2011.jpg"
+        }
+      ]
+    }
+  ]
+}

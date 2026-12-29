@@ -1,0 +1,204 @@
+# Postcard Hunt
+
+**A photo-trail app for Hong Kong, built with SwiftUI + MapKit.**
+
+Pick up a curated walking trail. At each stop you get a real place, a tiny story, a clue and a postcard to recreate with your camera. Add your shot, claim the stamp, and keep a local stamp book — then share a postcard sheet when you're done.
+
+> Working name: **Postcard Hunt**. This is an MVP built for testing the trail experience, not a shipped App Store product.
+
+Trail copy, stops, photo credits and reference photos are **served from GitHub Pages**, so new stops, copy fixes and photo swaps can go live without rebuilding or resubmitting the app. The app still ships a bundled snapshot as its offline fallback.
+
+## The trails — 4 trails, 31 stops
+
+| # | Trail | Stops | Distance | Time | Terrain |
+|---|---|---:|---:|---|---|
+| 001 | Sham Shui Po | 8 | 2.3 km | 2–3 hrs | Easy |
+| 002 | Central & Sheung Wan | 8 | 2.1 km | 2–3 hrs | Steps |
+| 003 | Yau Ma Tei & Jordan | 8 | 1.9 km | 2–3 hrs | Flat |
+| 004 | Kowloon City | 7 | 2.8 km | 2–3 hrs | Flat |
+
+**001 · Sham Shui Po** — Apliu Street · Pei Ho Street Market · Yu Chau Street · Tai Nan Street · Nam Cheong Street · JCCAC · Mei Ho House · Garden Hill
+
+**002 · Central & Sheung Wan** — Central Market · Pottinger Street · Tai Kwun · PMQ · Graham Street Market · Cat Street · Man Mo Temple · Western Market
+
+**003 · Yau Ma Tei & Jordan** — Yau Ma Tei Theatre · Yau Ma Tei Fruit Market · Tin Hau Temple · Mido Café · Temple Street · Shanghai Street · Jade Market · Broadway Cinematheque
+
+**004 · Kowloon City** — Hau Wong Temple · Stone Houses Family Garden · Kowloon Walled City Park · Kowloon City Market · Little Thailand · Sung Wong Toi Garden · Hoi Sham Park
+
+Every stop has a real location, a paragraph of context, a photo prompt and a credited reference photo. The UI adapts to each trail's stop count (Trail 004 has seven stops).
+
+> **Venue note:** the Jade Market has been at a temporary home at 251 Shanghai Street since November 2020 while the Central Kowloon Route works finish; it is planned to move back to Kansu Street afterwards. Hoi Sham Park is open daily and free. Opening hours change — check before you travel.
+
+## What’s in this build
+
+- **Home** — editorial intro, selected-trail hero, **More ways to wander** carousel, how-it-works, progress.
+- **Trail switching** — choose a trail from the Home carousel, the Map title menu, or the Stamp Book menu. Selection persists between launches.
+- **Trail detail** — route map preview, stop list with photos, start/continue state, tips.
+- **Hunt flow** — one stop at a time: reference postcard, clue, story, photo prompt, live distance, add photo, claim stamp.
+- **Photo capture** — camera (device) or photo library, with a translucent **ghost reference overlay** on the camera; a "Use sample photo" option for simulator testing.
+- **Location** — live distance to the current stop and a "You're here" signal. It is a hint, not a hard gate, for this MVP.
+- **Map tab** — numbered pins, route line, user location, route pills and progress for the selected trail; trail-menu in the header.
+- **Stamp book** — one card per stop (collected photos or dashed empty frames), progress ring and trail menu.
+- **Recap + share** — “<Trail>, collected.” grid for the current trail; a generated **1080 × 1350 share poster** via `ImageRenderer` and the system share sheet.
+- **Remote trail content** — loads `trails.json` and its photos from GitHub Pages at launch, caches them, and falls back to the bundled snapshot offline. New trails, copy fixes and photo swaps need no app release.
+- **Credits** — all 32 photo sources and licences, map data, safety note, plus the current content source/date and a **Check for updates** button.
+- **Persistence** — stamps and photos survive relaunch in the app's Documents folder. Reset all trails from the stamp book.
+
+### Screens
+
+| | |
+|---|---|
+| ![Home](docs/screenshots/01-home.png) **Home** | ![More trails](docs/screenshots/19-more-trails.png) **More ways to wander** |
+| ![Trail detail](docs/screenshots/20-central-detail.png) **Trail 002 detail** | ![Central hunt](docs/screenshots/21-central-hunt.png) **Hunt · Central Market** |
+| ![Central map](docs/screenshots/22-central-map.png) **Trail 002 map** | ![Yau map](docs/screenshots/23-yau-map.png) **Trail 003 map** |
+| ![Kowloon City map](docs/screenshots/26-kowloon-city-map.png) **Trail 004 map** | ![Kowloon City hunt](docs/screenshots/28-kowloon-city-hunt.png) **Hunt · Hau Wong Temple** |
+| ![Jade Market stop](docs/screenshots/29-jade-market-stop.png) **Trail 003 · Jade Market** | ![Jade Market hunt](docs/screenshots/30-jade-market-hunt.png) **Hunt · Jade Market** |
+| ![Hoi Sham Park stop](docs/screenshots/31-hoi-sham-park-stop.png) **Trail 004 · Hoi Sham Park** | ![Hoi Sham Park hunt](docs/screenshots/32-hoi-sham-park-hunt.png) **Hunt · Hoi Sham Park** |
+| ![Credits content source](docs/screenshots/33-credits-content.png) **Credits · content source** | ![Photo credits](docs/screenshots/34-credits-photos.png) **Credits · photo licences** |
+| ![Recap](docs/screenshots/06-recap.png) **Recap** | ![Stamp book](docs/screenshots/09-stamp-book.png) **Stamp book** |
+
+More: `docs/screenshots/` — including the full Sham Shui Po hunt, empty states, lower hunt sections and the generated [share poster](docs/screenshots/11-share-card.png).
+
+## Updating content without an app release
+
+Trail content lives in [`docs/content/`](docs/content/README.md): one `trails.json` plus the reference photos under `images/`. The full authoring guide is in [`docs/content/README.md`](docs/content/README.md).
+
+**One-time setup (GitHub Pages):**
+
+1. Push this project to a GitHub repository (for example `postcard-hunt`).
+2. In the repository: **Settings → Pages → Deploy from a branch → `main` / `/docs`**.
+3. `productionManifestURL` in [`PostcardHunt/Services/ContentConfig.swift`](PostcardHunt/Services/ContentConfig.swift) is pre-set to `https://ianchoi319.github.io/postcard-hunt/content/trails.json`. If your GitHub account or repository name differs, edit that one line (or name the repo `postcard-hunt`).
+4. Build and release the app once. After that, content never needs a release.
+
+**Every content update:**
+
+```bash
+# 1. Edit docs/content/trails.json and/or swap/add files in docs/content/images/
+# 2. Validate, bump updatedAt, sync the bundled fallback, regenerate CREDITS.md
+python3 scripts/publish_content.py
+# 3. Commit and push docs/content/ (and the synced files)
+```
+
+Reopen or foreground the app and it picks up the new manifest; **Credits → Check for updates** forces a check. Binary releases are still needed for code, UI, camera/map logic and other native features. Apple's rules allow remote data/images; executable code must not be downloaded — this pipeline only fetches JSON and JPEGs.
+
+Try it locally before pushing:
+
+```bash
+python3 -m http.server 8765 --directory docs
+xcrun simctl launch booted com.ianchoi.postcardhunt \
+  --content-url http://127.0.0.1:8765/content/trails.json
+```
+
+## Run it in Xcode
+
+Requirements: Xcode 27.3 (or any Xcode with the iOS 17 SDK), iOS 17+ deployment target. No third-party packages. Python 3 is only needed for the content publishing script.
+
+```bash
+open PostcardHunt.xcodeproj
+```
+
+Choose the **PostcardHunt** scheme and an iPhone simulator, then Run.
+
+Command line:
+
+```bash
+xcodebuild -project PostcardHunt.xcodeproj -scheme PostcardHunt \
+  -destination 'platform=iOS Simulator,name=iPhone 17' build
+
+xcodebuild -project PostcardHunt.xcodeproj -scheme PostcardHunt \
+  -destination 'platform=iOS Simulator,name=iPhone 17' test
+```
+
+The `.xcodeproj` is generated from `project.yml` ([XcodeGen](https://github.com/yonaskolb/XcodeGen)). If you edit `project.yml` or add files:
+
+```bash
+brew install xcodegen   # once
+xcodegen generate
+```
+
+### Simulator tips
+
+- **Camera** is unavailable in the simulator. Open the `…` menu in the top bar → **Use sample photo**, or choose a photo from the library. On a device, the camera path uses `UIImagePickerController` with the translucent reference overlay (`GhostCameraOverlay`).
+- **Location**: grant permission when asked, or use Features → Location → Custom Location. In command line:
+  ```bash
+  xcrun simctl privacy booted grant location com.ianchoi.postcardhunt
+  xcrun simctl location booted set 22.3309428,114.1610268
+  ```
+- Launch with `--reset-progress` to clear saved stamps and reset the selected trail to Sham Shui Po.
+- **Content source**: `--content-url <manifest URL>` points the app at a local/staging manifest; `--content-offline` forces bundled/cached content. A plain `http://` manifest is accepted only on `localhost` / `127.0.0.1`. UI tests launch with `--content-offline` so they never depend on the live manifest.
+- **Content checks**: `python3 scripts/publish_content.py --check` validates the manifest, image files, credits and sync state.
+- UI tests:
+  - `PostcardHuntUITests/testCompleteHuntThenMapAndStamps`
+  - `PostcardHuntUITests/testEmptyStampBookAndHuntLowerSections`
+  - `PostcardHuntUITests/testTrailDetailLowerSections`
+  - `PostcardHuntUITests/testMoreTrailsAndCentralTrail`
+  - `PostcardHuntUITests/testYauMaTeiAndKowloonCityTrailsFromMap`
+  - `PostcardHuntUITests/testSwappedStopsJadeMarketAndHoiShamPark`
+  - `PostcardHuntUITests/testCreditsShowsContentSourceAndPhotoCredits`
+
+## Tests
+
+- **18 unit tests** — trail metadata, 4-trail catalogue and unique stop IDs, all 31 images present, credits covering every image, bundled manifest matching the published `docs/content/trails.json`, progress persistence, duplicate completion, reset, first-uncompleted logic, share-poster rendering at 1080 × 1350; plus content-store tests for remote refresh, versioned image URLs, disk/memory caching, bundled image fallback when offline, rejecting malformed or duplicate-ID manifests and server errors without losing current content, and URL safety (placeholder and insecure hosts rejected).
+- **7 UI tests** — full Sham Shui Po hunt → recap → map → stamp book; empty state and lower hunt; lower trail detail; Home carousel → Trail 002 detail → hunt → map; Map trail menu → Trail 003 → detail/hunt → Trail 004 → detail/hunt; the two swapped stops — Trail 003 Jade Market (`STOP 07 / 08`) and Trail 004 Hoi Sham Park (`STOP 07 / 07`) opened from their stop rows; and Credits showing the content source plus photo licences.
+
+## Project shape
+
+```
+PostcardHunt.xcodeproj       Generated Xcode project (open this)
+project.yml                  XcodeGen source for the project
+PostcardHunt/
+  App/                       App entry point
+  Models/                    Trail / TrailStop, PhotoCredit, ContentPayload (Codable, validation, bundled loader)
+  State/                     ContentStore (remote fetch/cache/images), TrailStore, AppState
+  Services/                  ContentConfig (manifest URL), LocationManager, camera/library image picker
+  Theme/Palette.swift        Colours, fonts, paper background, buttons
+  Views/                     Home, TrailDetail, HuntFlow, MapTab, StampBook, Recap, Credits
+  Components/                TrailMapView, StampMark, FillPhoto
+  Resources/trails.json      Offline fallback snapshot, synced from docs/content
+  Resources/Assets.xcassets  App icon, accent, 31 stop photos + Sham hero (offline fallback)
+PostcardHuntTests/           18 unit tests
+PostcardHuntUITests/         7 UI tests (with screenshot attachments)
+docs/content/                Published manifest + images (GitHub Pages serves /docs)
+docs/screenshots/            Screens from the simulator
+scripts/publish_content.py   Validate, version, sync fallback, regenerate CREDITS.md
+CREDITS.md                   Generated photo licences and map data
+```
+
+## Implementation notes
+
+- **Architecture:** `ContentStore` (catalogue + images), `AppState` (selected trail), `TrailStore` (stamps/photos) and `LocationManager` are injected as environment objects from the app root. There is no compiled trail copy: all trail data comes from `trails.json`.
+- **Content delivery:** the manifest URL is resolved from `--content-url`, `CONTENT_MANIFEST_URL`, an optional Info.plist key, or `ContentConfig.productionManifestURL` (a placeholder is treated as unset). `ContentStore` starts synchronously from the bundled snapshot or the last cached manifest, then fetches at launch and on foreground (throttled) with `.reloadIgnoringLocalCacheData`. A manifest is only applied after schema validation; failures keep the current content and record `lastRefreshError`. Valid manifests are cached at `Application Support/PostcardHuntContent/trails.json`.
+- **Remote images:** `imageURL(for:)` resolves `<manifest folder>/images/<name>.jpg?v=<updatedAt token>`. Images are fetched with a custom loader, held in an `NSCache` and stored under `Application Support/PostcardHuntContent/images/<token>/`. A remote image always wins over the bundled asset (so swapped photos arrive without a release); when offline or if the fetch fails, the bundled asset is shown. Changing `updatedAt` invalidates the old image cache. `FillPhoto` shows the cached/bundled image immediately and swaps in the current remote version when it arrives.
+- **Validation & publishing:** `scripts/publish_content.py` validates IDs, numbering, copy, coordinates, image files, credit coverage and sync state, bumps `updatedAt`, copies the manifest to `PostcardHunt/Resources/trails.json` and regenerates `CREDITS.md`. The same manifest is the single source of truth for stops, credits and photos.
+- **Trail switching:** `AppState.selectedTrailID` is persisted in `UserDefaults` (`postcardhunt.selectedTrailID`). The Map title, Home hero, Stamp Book and Recap all follow the selection. Trail detail selects its trail when opened. If a remote update removes the selected trail, the app falls back to the first trail.
+- **Persistence:** `trail-state.json` + JPEGs in `Documents/PostcardPhotos/`; writes are atomic. Photos are downscaled to 1600 px on save. Stop IDs are unique across all trails (e.g. `csw-*`, `ymt-*`, `kcc-*`).
+- **Map:** SwiftUI `Map` (iOS 17 APIs), `MapPolyline` for the route, custom numbered `Annotation` pins, `UserAnnotation`. Closely spaced stops are **nudged slightly on the map only** so all numbers stay readable — directions and distances still use the real stop coordinates. Each trail's full-screen map camera is zoomed out and shifted south to leave room for the header and route panel.
+- **Hunt entry:** the CTA and every stop row open `HuntFlowView` through a fresh `HuntRequest` identity, so tapping any stop starts the hunt at that stop rather than falling back to stop 1.
+- **Camera ghost:** `ImagePicker` is a `UIImagePickerController` wrapper. For `.camera` it installs a `UIHostingController` root view as `cameraOverlayView` with the current reference photo at 34% opacity. The ghost uses the cached remote image when available, otherwise the bundled asset. Can't be exercised in the simulator; the code compiles and the non-camera path is tested.
+- **Share poster:** `ShareCardView` is rendered with `ImageRenderer` at 1080 × 1350; tests confirm the size. The share sheet uses `ShareLink` with an `Image`.
+- **Stop-row fix:** tapping a stop row previously opened the hunt at stop 1 because the sheet captured the initial @State value; the hunt is now presented from an item-based request with a fresh identity.
+- **No AI in this build.** There is no composition scoring or photo verification; a stamp is claimed after adding a photo. That is the obvious next build step.
+
+## Known limitations / what is fake
+
+- Four curated trails; no search, accounts, payments, sync or moderation. Content is maintained by editing JSON/images, not through an admin UI.
+- Content updates are pull-based: the app checks at launch, on foreground, or from **Credits → Check for updates**. There is no push notification when a new trail is published.
+- Until `docs/` is live on GitHub Pages at the URL in `ContentConfig.productionManifestURL`, the app keeps using bundled content. A cached remote manifest is only trusted when a manifest URL is configured.
+- Photos added remotely after a release work online and cache on the device for offline use, but they are not part of the bundled offline fallback until the next app build includes them as assets.
+- Camera capture and the ghost overlay are written for device but only compile-tested here (no physical device in this session).
+- Location is informational; it doesn't block a claim if you're far away.
+- Pins are approximate; close pairs are nudged for legibility. Check whether a specific venue is open before travelling.
+- Opening hours and access change — check before you travel.
+- Photos of people in the reference images are part of credited public photographs; the app's tip says to ask before photographing people up close.
+
+## Next build steps
+
+1. Field-test a trail with 5–10 people: completion rate, “would you pay HK$48 for another?”, most-shared stop.
+2. Enable GitHub Pages, set `productionManifestURL`, and optionally add a CI job that runs `python3 scripts/publish_content.py --check` on pushes.
+3. Add photo verification (Vision feature print similarity against the reference; optional location radius).
+4. Add richer discovery: search and more districts (Sai Kung, Stanley, Cheung Chau). If non-technical editors will maintain trails, add a small admin/CMS layer on top of the manifest.
+5. Add trail store (IAP / StoreKit), social share deep links and a free web landing page.
+
+## Credits
+
+Photography from **Wikimedia Commons** under CC BY / CC BY-SA / CC0 / public domain — see [CREDITS.md](CREDITS.md) and the in-app **Credits** screen for author/licence links for all 32 photos. `CREDITS.md` is generated from `docs/content/trails.json` by `scripts/publish_content.py`. Stop coordinates checked against OpenStreetMap via Nominatim.
