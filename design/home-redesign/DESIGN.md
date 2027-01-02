@@ -1,5 +1,7 @@
 # Home redesign — “Quest board” (design proposal v2, Hong Kong theme)
 
+> **Implemented + final adjustments (build 3):** the header and top buttons are pinned while the page scrolls, the HK scene/pattern are fixed as the page backdrop, and the first-run “How a hunt works” strip has been removed because the **How it works** sheet already explains the steps (the strip still appears in `hk-new*.png` mockups for reference only).
+
 **Status:** direction approved; background revised to a **Hong Kong theme** and **country theming** added for future countries. No app code has been changed yet.
 
 Current mockups (Hong Kong theme):

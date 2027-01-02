@@ -13,6 +13,8 @@ struct HomeView: View {
     @State private var showHowItWorks = false
     @State private var huntRequest: HomeHuntRequest?
     @State private var recapRequest: HomeRecapRequest?
+    @State private var scrollContentTop: CGFloat = 0
+    @State private var headerBottomY: CGFloat = 0
 
     // MARK: - Derived state
 
@@ -49,12 +51,16 @@ struct HomeView: View {
     private var nextIndex: Int? { store.firstUncompletedIndex(in: trail) }
     private var nextStop: TrailStop? { nextIndex.map { trail.stops[$0] } }
     private var isTrailComplete: Bool { nextIndex == nil }
-    private var shouldShowOnboarding: Bool { totalStamps == 0 }
     private var rankTitle: String { theme.rankTitle(forCollected: totalStamps, total: totalStops) }
 
     private var ctaTitle: String {
         if isTrailComplete { return "See your postcards" }
         return completedInTrail > 0 ? "Continue hunt" : "Start the hunt"
+    }
+
+    /// True once the scroll content has moved up behind the pinned top bar.
+    private var isHeaderScrolled: Bool {
+        headerBottomY > 0 && scrollContentTop < headerBottomY - 4
     }
 
     private var nextCountText: String {
@@ -68,36 +74,42 @@ struct HomeView: View {
 
     var body: some View {
         NavigationStack {
-            GeometryReader { geometry in
-                ZStack(alignment: .top) {
-                    HomeThemeBase(theme: theme)
+            ZStack(alignment: .top) {
+                HomeThemeBase(theme: theme)
 
-                    ScrollView(.vertical, showsIndicators: false) {
-                        ZStack(alignment: .top) {
-                            HomeThemeScene(theme: theme)
-                            VStack(alignment: .leading, spacing: 0) {
-                                header
-                                titleBlock
-                                currentHuntCard
-                                if shouldShowOnboarding {
-                                    howItWorksStrip
-                                        .padding(.top, 13)
-                                }
-                                huntPickerSection
-                                    .padding(.top, 21)
-                                collectionCard
-                                    .padding(.top, 17)
-                                footer
-                                    .padding(.top, 20)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.horizontal, 18)
-                            .padding(.top, geometry.safeAreaInsets.top + 2)
-                            .padding(.bottom, 112)
+                // Fixed country artwork: stays put behind the scrolling content.
+                HomeThemeScene(theme: theme)
+                    .ignoresSafeArea(edges: .top)
+
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        titleBlock
+                        currentHuntCard
+                        huntPickerSection
+                            .padding(.top, 21)
+                        collectionCard
+                            .padding(.top, 17)
+                        footer
+                            .padding(.top, 20)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 18)
+                    .padding(.bottom, 112)
+                    .background {
+                        GeometryReader { proxy in
+                            Color.clear.preference(
+                                key: HomeScrollOffsetKey.self,
+                                value: proxy.frame(in: .global).minY
+                            )
                         }
                     }
-                    .ignoresSafeArea(edges: .top)
-                    .scrollIndicators(.hidden)
+                    .onPreferenceChange(HomeScrollOffsetKey.self) { y in
+                        scrollContentTop = y
+                    }
+                }
+                .scrollIndicators(.hidden)
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    pinnedHeader
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
@@ -115,6 +127,39 @@ struct HomeView: View {
             }
             .animation(.easeInOut(duration: 0.35), value: theme.code)
         }
+    }
+
+    /// The top bar (brand + stamp counter + info) is pinned above the scroll
+    /// content. A soft theme-coloured scrim fades in once content scrolls
+    /// underneath so the pinned buttons stay legible over cards.
+    private var pinnedHeader: some View {
+        header
+            .padding(.horizontal, 18)
+            .background {
+                GeometryReader { proxy in
+                    Color.clear.preference(
+                        key: HomeHeaderBottomKey.self,
+                        value: proxy.frame(in: .global).maxY
+                    )
+                }
+            }
+            .onPreferenceChange(HomeHeaderBottomKey.self) { y in
+                headerBottomY = y
+            }
+            .background {
+                LinearGradient(
+                    stops: [
+                        .init(color: palette.backgroundTopColor, location: 0.0),
+                        .init(color: palette.backgroundTopColor, location: 0.88),
+                        .init(color: palette.backgroundTopColor.opacity(0), location: 1.0)
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .ignoresSafeArea(edges: .top)
+                .opacity(isHeaderScrolled ? 1 : 0)
+            }
+            .animation(.easeInOut(duration: 0.18), value: isHeaderScrolled)
     }
 
     // MARK: - Header
@@ -176,7 +221,7 @@ struct HomeView: View {
             .accessibilityLabel("About Postcard Hunt and photo credits")
             .accessibilityIdentifier("home.info")
         }
-        .padding(.top, 4)
+        .padding(.top, 6)
     }
 
     // MARK: - Title
@@ -507,70 +552,6 @@ struct HomeView: View {
             return "\(ctaTitle), \(trail.title). Next stop \(nextStop.numberLabel), \(nextStop.name)."
         }
         return "\(ctaTitle), \(trail.title)."
-    }
-
-    // MARK: - First-run onboarding
-
-    private var howItWorksStrip: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("HOW A HUNT WORKS")
-                    .font(.system(size: 8.5, weight: .bold, design: .monospaced))
-                    .tracking(1.3)
-                    .foregroundStyle(palette.accentColor)
-                Spacer(minLength: 4)
-                Text("Three steps, one afternoon")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(palette.cardInkSoftColor)
-            }
-            HStack(alignment: .top, spacing: 8) {
-                howStep(number: "1", title: "Pick a hunt", detail: "Choose a trail below.")
-                howStep(number: "2", title: "Follow the clue", detail: "Find the view and shoot.")
-                howStep(number: "3", title: "Keep the stamp", detail: "Claim it, fill your book.")
-            }
-        }
-        .padding(.horizontal, 12)
-        .padding(.top, 10)
-        .padding(.bottom, 11)
-        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(palette.cardColor))
-        .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .strokeBorder(palette.lineColor, lineWidth: 1)
-        )
-    }
-
-    private func howStep(number: String, title: String, detail: String) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(number)
-                .font(.system(size: 9.5, weight: .bold, design: .monospaced))
-                .foregroundStyle(palette.collectionInkColor)
-                .frame(width: 20, height: 20)
-                .background(Circle().fill(palette.accentColor))
-            Text(title)
-                .font(.system(size: 13, weight: .semibold, design: .serif))
-                .foregroundStyle(palette.cardInkColor)
-                .lineLimit(2)
-                .minimumScaleFactor(0.82)
-                .padding(.top, 6)
-            Text(detail)
-                .font(.system(size: 10, weight: .regular))
-                .foregroundStyle(palette.cardInkSoftColor)
-                .lineSpacing(1.5)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 3)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 8)
-        .padding(.top, 8)
-        .padding(.bottom, 9)
-        .background(
-            RoundedRectangle(cornerRadius: 13, style: .continuous)
-                .fill(palette.backgroundBottomColor.opacity(0.45))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 13, style: .continuous)
-                .strokeBorder(palette.lineColor.opacity(0.65), lineWidth: 1)
-        )
     }
 
     // MARK: - Choose your hunt
@@ -928,5 +909,19 @@ private struct HowItWorksSheet: View {
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .strokeBorder(palette.lineColor, lineWidth: 1)
         )
+    }
+}
+
+private struct HomeScrollOffsetKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = nextValue()
+    }
+}
+
+private struct HomeHeaderBottomKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = nextValue()
     }
 }

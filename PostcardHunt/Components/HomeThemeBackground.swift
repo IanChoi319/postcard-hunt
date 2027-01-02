@@ -30,9 +30,9 @@ struct HomeThemeBase: View {
     }
 }
 
-/// Top illustration for a country theme (sky, skyline, harbour). Lives inside
-/// the scroll content so it scrolls away with the page, behind the header,
-/// title and current-hunt card.
+/// Top illustration for a country theme (sky, skyline, harbour). Pinned to the
+/// top of Home behind the scroll content, so it stays put while cards scroll
+/// over it; the scrolling title and current-hunt card sit on top.
 struct HomeThemeScene: View {
     let theme: CountryTheme
     @EnvironmentObject private var content: ContentStore

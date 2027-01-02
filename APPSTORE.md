@@ -9,7 +9,7 @@ This is a practical checklist, not legal advice. Check the current [App Store Re
 | Item | State |
 |---|---|
 | Bundle ID | `com.ianchoi.postcardhunt` |
-| Version / build | `1.0` (build `2`) — build 2 is the first build with the redesigned Home |
+| Version / build | `1.0` (build `3`) — build 2 (uploaded to TestFlight) introduced the redesigned Home; build 3 pins the background/top bar and removes the Home onboarding strip |
 | App icon | 1024 × 1024 (`AppIcon-1024.png`) |
 | Permission strings | Camera, Photo Library, Location When In Use |
 | Privacy manifest | `PrivacyInfo.xcprivacy`: no tracking, no collected data, UserDefaults reason `CA92.1` |
@@ -158,7 +158,7 @@ Camera and the ghost overlay have only been compile-tested in the simulator, so 
 - [ ] Photo library: choose a photo; add/change photo menu works; cancel works; denied permission is handled gracefully.
 - [ ] Location: permission prompt; user location on map; live distance updates; “You’re here” state.
 - [ ] All 4 trails open; stop rows start at the tapped stop; map pins/route; Jade Market & Hoi Sham Park details and photos.
-- [ ] Home shows the redesigned quest board on the Hong Kong theme: “Your next hunt”, next stop, stamp track, **Continue hunt** opening the next uncompleted stop, the 2 × 2 **Choose your hunt** grid with CURRENT / DONE / NEW chips, the collection card and (on a fresh install) the three-step onboarding strip. Re-open a completed hunt from Home and confirm **See your postcards** opens the recap.
+- [ ] Home shows the redesigned quest board on the Hong Kong theme: “Your next hunt”, next stop, stamp track, **Continue hunt** opening the next uncompleted stop, the 2 × 2 **Choose your hunt** grid with CURRENT / DONE / NEW chips and the collection card. The HK scene/pattern stay fixed while scrolling, and the top bar (brand, stamp counter, info) stays pinned and tappable; a soft scrim fades in behind it as cards slide under. There is no “How a hunt works” strip on Home (use the footer’s **How it works** sheet). Re-open a completed hunt from Home and confirm **See your postcards** opens the recap.
 - [ ] **Use sample photo is absent** in the Release build.
 - [ ] Finish a trail → recap → share poster renders and the iOS share sheet works.
 - [ ] Stamps → Reset all trails clears stamps/photos.
@@ -186,7 +186,7 @@ Installed apps fetch the new manifest on next launch/foreground or **Credits →
 
 - [ ] Decide pricing (free vs paid); complete any agreements/tax/banking in App Store Connect.
 - [ ] Create the App Store Connect app record (§1).
-- [ ] Confirm signing team `KFF8Y4M8J5` (or your preferred team) and upload **build 2** (the rebuilt `build/PostcardHunt-export/PostcardHunt.ipa` or a fresh Xcode archive) (§2).
+- [ ] Confirm signing team `KFF8Y4M8J5` (or your preferred team) and upload **build 3** (the rebuilt `build/PostcardHunt-export/PostcardHunt.ipa` or a fresh Xcode archive) (§2).
 - [ ] Run the physical-device/TestFlight checklist (§8) — especially camera.
 - [ ] Fill App Privacy, age rating, export compliance, pricing and availability (§5–6).
 - [ ] Upload the 1206 × 2622 screenshots, paste the listing copy and review notes (§3–4, §7).

@@ -185,6 +185,10 @@ final class PostcardHuntUITests: XCTestCase {
         // The "More ways to wander" carousel sits below the hero.
         app.swipeUp()
         sleep(1)
+        // The HK background and top bar (stamp counter + info) stay pinned.
+        XCTAssertTrue(any("home.stamps").waitForExistence(timeout: 3))
+        XCTAssertTrue(any("home.stamps").isHittable, "Stamp counter should stay pinned while scrolling")
+        XCTAssertTrue(any("home.info").isHittable, "Info button should stay pinned while scrolling")
         snap("19-more-trails")
 
         let central = any("more.trail.2")
@@ -345,6 +349,7 @@ final class PostcardHuntUITests: XCTestCase {
         let nextStop = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "Apliu Street")).firstMatch
         XCTAssertTrue(nextStop.waitForExistence(timeout: 5), "Home should show the next stop")
         XCTAssertTrue(any("home.continue").waitForExistence(timeout: 5), "Missing primary hunt CTA")
+        XCTAssertFalse(app.staticTexts["HOW A HUNT WORKS"].exists, "Home should not repeat the how-it-works strip")
         snap("36-home-quest-board")
 
         // Primary CTA starts the hunt directly at the next uncompleted stop.
