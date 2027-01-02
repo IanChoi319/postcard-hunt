@@ -32,6 +32,14 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ianchoi.postcardhunt
         PRODUCT_NAME: PostcardHunt
+        # iPhone-only, portrait. Set explicitly on the target so Xcode does not
+        # treat the app as iPad-capable (which triggers the "All interface
+        # orientations must be supported unless the app requires full screen"
+        # warning and puts UIDeviceFamily [1, 2] in the built Info.plist).
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Postcard Hunt
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.travel
@@ -62,6 +70,10 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ianchoi.postcardhunt.tests
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_NAME: PostcardHuntTests
 
@@ -75,6 +87,10 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ianchoi.postcardhunt.uitests
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_NAME: PostcardHuntUITests
         TEST_TARGET_NAME: PostcardHunt
