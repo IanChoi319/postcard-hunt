@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "docs" / "content"
 MANIFEST = CONTENT_DIR / "trails.json"
 IMAGES_DIR = CONTENT_DIR / "images"
+THEMES_DIR = CONTENT_DIR / "themes"
 BUNDLED_MANIFEST = ROOT / "PostcardHunt" / "Resources" / "trails.json"
 ASSETS_DIR = ROOT / "PostcardHunt" / "Resources" / "Assets.xcassets"
 CREDITS_MD = ROOT / "CREDITS.md"
@@ -37,6 +38,14 @@ CREDITS_MD = ROOT / "CREDITS.md"
 SCHEMA_VERSION = 1
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 IMAGE_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+THEME_CODE = re.compile(r"^[A-Za-z0-9]{2,8}$")
+THEME_IMAGE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:png|jpg|jpeg)$")
+HEX_COLOR = re.compile(r"^#[0-9A-Fa-f]{6}$")
+PALETTE_KEYS = (
+    "backgroundTop", "backgroundBottom", "ink", "inkSoft", "card", "cardInk",
+    "cardInkSoft", "accent", "accentDeep", "gold", "teal", "mint", "line",
+    "collection", "collectionInk",
+)
 
 
 # --------------------------------------------------------------------------
@@ -65,6 +74,56 @@ def validate(payload: dict) -> list[str]:
         _parse_iso8601(str(payload.get("updatedAt", "")))
     except ValueError:
         errors.append("updatedAt must be an ISO-8601 timestamp, e.g. 2026-12-29T04:00:00Z.")
+
+    themes = payload.get("themes")
+    theme_codes: set[str] = set()
+    used_theme_codes: set[str] = set()
+    if not isinstance(themes, list) or not themes:
+        errors.append("themes must be a non-empty array (declare one theme per country).")
+        themes = []
+    for ti, theme in enumerate(themes):
+        tprefix = f"themes[{ti}]"
+        if not isinstance(theme, dict):
+            errors.append(f"{tprefix} must be an object.")
+            continue
+        code = theme.get("code")
+        if not isinstance(code, str) or not THEME_CODE.match(code):
+            errors.append(f"{tprefix}.code must be 2–8 letters/digits (e.g. \"HK\"), got {code!r}.")
+        elif code in theme_codes:
+            errors.append(f"Duplicate theme code: {code}.")
+        else:
+            theme_codes.add(code)
+            tprefix = f"theme {code}"
+        for field in ("name", "tagline"):
+            if not _is_nonempty_str(theme.get(field)):
+                errors.append(f"{tprefix}: {field} must be a non-empty string.")
+        for field in ("sceneImage", "patternImage"):
+            image_file = theme.get(field)
+            if not isinstance(image_file, str) or not THEME_IMAGE.match(image_file):
+                errors.append(f"{tprefix}: {field} must be a lowercase .png/.jpg filename (got {image_file!r}).")
+                continue
+            path = THEMES_DIR / image_file
+            if not path.is_file():
+                errors.append(f"{tprefix}: missing docs/content/themes/{image_file}")
+                continue
+            if path.stat().st_size < 800:
+                errors.append(f"{tprefix}: docs/content/themes/{image_file} looks too small ({path.stat().st_size} bytes).")
+                continue
+            with open(path, "rb") as fh:
+                signature = fh.read(8)
+            if not (signature.startswith(b"\x89PNG\r\n\x1a\n") or signature.startswith(b"\xff\xd8\xff")):
+                errors.append(f"{tprefix}: docs/content/themes/{image_file} is not a PNG or JPEG file.")
+        ranks = theme.get("ranks")
+        if not isinstance(ranks, list) or len(ranks) != 6 or not all(_is_nonempty_str(r) for r in ranks):
+            errors.append(f"{tprefix}: ranks must be exactly six non-empty strings.")
+        palette = theme.get("palette")
+        if not isinstance(palette, dict):
+            errors.append(f"{tprefix}: palette must be an object.")
+        else:
+            for key in PALETTE_KEYS:
+                value = palette.get(key)
+                if not isinstance(value, str) or not HEX_COLOR.match(value):
+                    errors.append(f"{tprefix}: palette.{key} must be a #RRGGBB colour (got {value!r}).")
 
     trails = payload.get("trails")
     if not isinstance(trails, list) or not trails:
@@ -98,6 +157,14 @@ def validate(payload: dict) -> list[str]:
             errors.append(f"Duplicate trail number: {number}.")
         else:
             trail_numbers.add(number)
+
+        country_code = trail.get("countryCode")
+        if not isinstance(country_code, str) or not THEME_CODE.match(country_code):
+            errors.append(f"{prefix}: countryCode is required (e.g. \"HK\").")
+        elif country_code not in theme_codes:
+            errors.append(f"{prefix}: unknown countryCode {country_code!r} (no matching theme).")
+        else:
+            used_theme_codes.add(country_code)
 
         for field in ("city", "title", "chineseName", "tagline", "intro", "durationText",
                       "gradeText", "startsAt", "heroImageName", "stampLabel"):
@@ -217,6 +284,8 @@ def validate(payload: dict) -> list[str]:
 
     if 1 not in trail_numbers:
         errors.append("Trail numbers should start at 1.")
+    for code in sorted(theme_codes - used_theme_codes):
+        errors.append(f"Theme {code} is not used by any trail.")
 
     for image in sorted(referenced_images):
         # Only report image file problems when the manifest is otherwise loaded.
@@ -230,7 +299,7 @@ def validate(payload: dict) -> list[str]:
                 if fh.read(3) != b"\xff\xd8\xff":
                     errors.append(f"docs/content/images/{image}.jpg is not a JPEG file.")
 
-    print(f"Validated {len(trails)} trails, {total_stops} stops, {len(referenced_images)} images.")
+    print(f"Validated {len(trails)} trails, {total_stops} stops, {len(referenced_images)} images, {len(theme_codes)} theme(s).")
     return errors
 
 
@@ -246,6 +315,17 @@ def offline_warnings(payload: dict) -> list[str]:
                 warnings.append(
                     f"Image {name} has no bundled asset — fine for remote updates, but it will not appear offline "
                     "until the next app build includes it."
+                )
+    for theme in payload.get("themes", []) or []:
+        for field in ("sceneImage", "patternImage"):
+            filename = theme.get(field)
+            if not isinstance(filename, str) or not filename:
+                continue
+            asset = Path(filename).stem
+            if not (ASSETS_DIR / f"{asset}.imageset" / "theme.png").is_file():
+                warnings.append(
+                    f"Theme art {filename} has no bundled asset — it will work online, but the offline fallback "
+                    "will use the theme colours until a build bundles it."
                 )
     return warnings
 
@@ -278,13 +358,17 @@ Apple Maps supplies the in-app map tiles, labels and directions (MapKit). Apple 
 
 Place descriptions were written for this prototype using public information about each neighbourhood (e.g. Mei Ho House's 1954 opening as a resettlement block; Apliu Street's electronics market; Yu Chau Street's bead shops; JCCAC as a former factory arts centre; Tai Kwun as the former Central Police Station compound). **Check opening hours and access before you go** — places change.
 
+## Theme artwork
+
+The Hong Kong Home theme — the golden-hour harbour scene (`theme-hk-scene.png`) and the HK motif pattern (`theme-hk-pattern.png`) — was created for Postcard Hunt. Any future country theme artwork added under `docs/content/themes/` should be original or credited here.
+
 ## Content delivery
 
-Trail copy, stop lists, credits and photos are served from [`docs/content/trails.json`](docs/content/trails.json) on GitHub Pages, so content can be corrected or extended without an app release. This file is generated from that manifest by [`scripts/publish_content.py`](scripts/publish_content.py); edit the manifest, not this file.
+Trail copy, stop lists, credits, photos, country themes and theme artwork are served from [`docs/content/`](docs/content/) on GitHub Pages, so content and themes can be corrected or extended without an app release. This file is generated from the manifest by [`scripts/publish_content.py`](scripts/publish_content.py); edit the manifest, not this file.
 
 ## App
 
-**Postcard Hunt** is a prototype built on 28 December 2026 for testing a first trail experience, then extended to four Hong Kong trails on 29 December 2026. Built with SwiftUI, MapKit and CoreLocation. Icon, layout and copy created for this project.
+**Postcard Hunt** was built on 28 December 2026 for testing a first trail experience, then extended to four Hong Kong trails on 29 December 2026 and a themed, country-aware Home in January 2027. Built with SwiftUI, MapKit and CoreLocation. Icon, layout, theme artwork and copy created for this project.
 
 This is not an official tourism product and is not affiliated with any of the places, venues or brands mentioned.
 """

@@ -35,6 +35,9 @@ struct TrailStop: Identifiable, Hashable, Codable {
 struct Trail: Identifiable, Hashable, Codable {
     let id: String
     let number: Int
+    /// Country theme code (e.g. "HK"). Optional so older cached manifests and
+    /// previously shipped builds keep decoding; the app falls back to the first theme.
+    let countryCode: String?
     let city: String
     let title: String
     let chineseName: String

@@ -338,4 +338,21 @@ final class PostcardHuntUITests: XCTestCase {
     }
 
 
+    func testHomeQuestBoardAndDirectHuntStart() {
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Your next hunt"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["CURRENT HUNT"].waitForExistence(timeout: 5))
+        let nextStop = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "Apliu Street")).firstMatch
+        XCTAssertTrue(nextStop.waitForExistence(timeout: 5), "Home should show the next stop")
+        XCTAssertTrue(any("home.continue").waitForExistence(timeout: 5), "Missing primary hunt CTA")
+        snap("36-home-quest-board")
+
+        // Primary CTA starts the hunt directly at the next uncompleted stop.
+        any("home.continue").tap()
+        XCTAssertTrue(app.staticTexts["STOP 01 / 08"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Apliu Street"].waitForExistence(timeout: 5))
+        snap("37-hunt-direct-from-home")
+    }
+
+
 }

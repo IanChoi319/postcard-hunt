@@ -7,8 +7,9 @@ or an App Store review**.
 
 ```
 docs/content/
-├── trails.json     every trail, stop, tip, photo reference and photo credit
-└── images/         one JPEG per referenced `imageName`
+├── trails.json     every trail, stop, tip, photo reference, credit and country theme
+├── images/         one JPEG per referenced `imageName`
+└── themes/         country Home artwork: scene + seamless pattern tile (PNG or JPEG)
 ```
 
 The app fetches `content/trails.json` at launch (and when it returns from the
@@ -72,6 +73,52 @@ accepted only for `localhost` / `127.0.0.1`; everything else must be `https://`.
 Run `python3 scripts/publish_content.py --check` in CI or before pushing to
 validate without changing files.
 
+## Adding another country
+
+The Home screen is themed by each trail's `countryCode`. A country is defined once
+in the top-level `themes` array, and every trail points at it:
+
+```json
+"themes": [
+  {
+    "code": "JP",
+    "name": "Japan",
+    "tagline": "Field notes from Japan",
+    "sceneImage": "theme-jp-scene.png",
+    "patternImage": "theme-jp-pattern.png",
+    "palette": {
+      "backgroundTop": "#F6CCA2", "backgroundBottom": "#F4EAD8",
+      "ink": "#153D35", "inkSoft": "#51675E",
+      "card": "#FFFCF4", "cardInk": "#153D35", "cardInkSoft": "#51675E",
+      "accent": "#E45B39", "accentDeep": "#BF4528",
+      "gold": "#D5AC56", "teal": "#1F7767", "mint": "#DCEAE2",
+      "line": "#D8CDB7", "collection": "#153D35", "collectionInk": "#FFF9ED"
+    },
+    "ranks": ["Curious Wanderer", "Postcard Hunter", "Neighbourhood Explorer",
+              "Trail Collector", "City Explorer", "Japan Chronicler"]
+  }
+]
+```
+
+Requirements:
+
+- `code` — 2–8 letters/digits, unique (e.g. `HK`, `JP`); trail `countryCode` must match one.
+- `name`, `tagline` — non-empty display copy.
+- `sceneImage` — the top illustration, **1206 × 900** PNG/JPEG, opaque (fades into the page at the bottom). It should keep its main subject low so the Home title stays readable.
+- `patternImage` — a **480 × 480** seamless tile PNG (transparent background recommended), repeated behind the page at low contrast.
+- `palette` — all 15 keys above as `#RRGGBB`. Dark `collection` + light `collectionInk` colour the player card; `card`/`cardInk` colour the content cards.
+- `ranks` — exactly **6** rank names, from lowest to highest, used at 1–24%, 25–49%, 50–74%, 75–99% and 100% of a country's stamps collected.
+
+Put the artwork in `docs/content/themes/` under the exact filenames. Trails in the
+country set `"countryCode": "JP"`. The Home title, current-hunt card, trail grid and
+collection card all follow the selected country; a country switcher appears once
+two countries have trails. No app build is needed — the app downloads and caches
+the theme artwork by manifest version. Artwork shipped only remotely does not
+appear offline until a later build bundles it (Hong Kong's theme is bundled as the
+offline fallback; to bundle another theme, add its images to
+`PostcardHunt/Resources/Assets.xcassets/theme-<code>-scene.imageset` and
+`theme-<code>-pattern.imageset` with the filenames the app's fallback expects).
+
 ## Adding a trail
 
 Copy an existing trail object in `trails.json` as a template. The app renders
@@ -84,6 +131,7 @@ A trail needs:
 |---|---|
 | `id` | Lowercase slug, unique across all trails (e.g. `sai-kung-005`) |
 | `number` | Sequential trail number (5 for the next trail) |
+| `countryCode` | Country theme code, e.g. `HK` (required; must match a `themes` entry) |
 | `city` | Usually `Hong Kong` |
 | `title`, `chineseName`, `tagline`, `intro` | Display copy |
 | `distanceKm`, `durationText`, `gradeText`, `startsAt` | Detail screen stats |
@@ -138,6 +186,9 @@ credit entry; the validator rejects missing or unused credits.
 `scripts/publish_content.py` rejects a publish if:
 
 - `schemaVersion` is not `1`, or `updatedAt` is not ISO-8601;
+- the `themes` array is missing/empty, a theme code is duplicated, name/tagline is empty, `ranks` does not have 6 entries, or a palette value is not `#RRGGBB`;
+- a `sceneImage`/`patternImage` file is missing from `themes/`, is not a PNG/JPEG, or looks too small (the validator checks file type and size, not exact pixel dimensions — keep scenes at 1206 × 900 and patterns at 480 × 480 so they render crisply);
+- a trail is missing `countryCode` or it does not match a theme, or a theme has no trails;
 - trail or stop IDs/numbers are missing or duplicated;
 - required copy is empty, stop numbers are not sequential, or coordinates are
   outside Hong Kong;
@@ -152,7 +203,7 @@ bundles them. The validator prints a warning for those.
 ## App Store rules and limits
 
 - Remote **data and images** are fine; the app must not download executable
-  code. This pipeline only downloads JSON and JPEGs.
+  code. This pipeline only downloads JSON and images (JPEG/PNG).
 - Keep `schemaVersion` at `1` for compatible edits. Adding a new required field
   to the manifest needs a new app build first (old builds cannot decode it) and
   a new schema version to signal the change.

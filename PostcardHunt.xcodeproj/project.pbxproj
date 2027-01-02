@@ -11,6 +11,7 @@
 		0D513B34578F8403665F6340 /* AppStoreReadinessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55461FF94ECDBF406251A635 /* AppStoreReadinessTests.swift */; };
 		1531CB9154FA2F3CFDAA3CC4 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66AD48E7688AB419122EC4C4 /* HomeView.swift */; };
 		1905F4E99D34D817F24B09EF /* TrailStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF0797D2447D8E7D021F28BF /* TrailStoreTests.swift */; };
+		1ADA22EBE28BD759E907B87B /* HomeThemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37F00EAB2E9C030FDCAE418C /* HomeThemeTests.swift */; };
 		21CB8CB850442F769062D51E /* FillPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 588B64D7105BB77D37983DD8 /* FillPhoto.swift */; };
 		2BD1BD39B464C380CC8B1333 /* MapTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDDF9BEF52BD2170FECF482B /* MapTabView.swift */; };
 		2EE655F28D04522F7A6D7FAD /* PostcardHuntApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA89C2440A352B20E176278 /* PostcardHuntApp.swift */; };
@@ -18,6 +19,7 @@
 		349FE7A16BF6597FD9464FE3 /* trails.json in Resources */ = {isa = PBXBuildFile; fileRef = 970DB4080C83138A0BB7C75D /* trails.json */; };
 		37EEFF0288D8129B468B1692 /* PhotoCredit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B39D8364B0DAE2A340A6FB /* PhotoCredit.swift */; };
 		394030982D761298E38BA1C8 /* PostcardHuntUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59BF2B446D8F7FB93F667C7B /* PostcardHuntUITests.swift */; };
+		431049EEDF6BFE47313027FB /* CountryTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 609CF94A7970AE12F282A603 /* CountryTheme.swift */; };
 		4378C09E9ADDB7CF94B5BB92 /* TrailDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F8F09E73EEB0A517550CA65 /* TrailDetailView.swift */; };
 		43A20B19986190891A32A952 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC50711C26CFDE355135C6E6 /* ImagePicker.swift */; };
 		452C2D69D363839082F81994 /* StampMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 784FCF90AF605A6480FC91FB /* StampMark.swift */; };
@@ -28,6 +30,8 @@
 		79E78EF6D56BFDCE4C6796DC /* ContentConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A891F3C70FF7BCBC954476D /* ContentConfig.swift */; };
 		7DBA1F3023D094C34CBCDD50 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3506AE57300A7D24B7B2BBA3 /* RootView.swift */; };
 		A742A832B5119FD567A07E1E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 50E3BE23431579DBF1F53E33 /* PrivacyInfo.xcprivacy */; };
+		AD316651CF7941D1BE446B46 /* StampToken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A1A358DDB56228D74EEBCD6 /* StampToken.swift */; };
+		B20AB9235AF21883B15CBC1C /* HomeThemeBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 065ADF9A1154634336619837 /* HomeThemeBackground.swift */; };
 		B618304578D571AA617B89E8 /* TrailMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05DC41DCB2913E423F445FC0 /* TrailMapView.swift */; };
 		B676C5C92508B0A2C1F4EFFD /* ShareCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3293AC234B3CA5C3A82D85AC /* ShareCardTests.swift */; };
 		BD742F1B0B97B09C1560BEDF /* ContentPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = CACA6DF5D648D28CAF77E42A /* ContentPayload.swift */; };
@@ -58,12 +62,15 @@
 
 /* Begin PBXFileReference section */
 		05DC41DCB2913E423F445FC0 /* TrailMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailMapView.swift; sourceTree = "<group>"; };
+		065ADF9A1154634336619837 /* HomeThemeBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeThemeBackground.swift; sourceTree = "<group>"; };
 		0BA89C2440A352B20E176278 /* PostcardHuntApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostcardHuntApp.swift; sourceTree = "<group>"; };
 		103E250C5E510A7F15E6A347 /* CreditsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditsView.swift; sourceTree = "<group>"; };
 		169793B994DD061F960FF1FB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		16F5346777F8BDF820D0D9D2 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		1A1A358DDB56228D74EEBCD6 /* StampToken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StampToken.swift; sourceTree = "<group>"; };
 		3293AC234B3CA5C3A82D85AC /* ShareCardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardTests.swift; sourceTree = "<group>"; };
 		3506AE57300A7D24B7B2BBA3 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		37F00EAB2E9C030FDCAE418C /* HomeThemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeThemeTests.swift; sourceTree = "<group>"; };
 		39EE325C4B892DCACC7E05EE /* PostcardHuntTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PostcardHuntTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3F132D31BF0A1F04C394E69F /* HuntFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HuntFlowView.swift; sourceTree = "<group>"; };
 		467711A6D1E0E603B3143325 /* ContentStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentStoreTests.swift; sourceTree = "<group>"; };
@@ -73,6 +80,7 @@
 		588B64D7105BB77D37983DD8 /* FillPhoto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FillPhoto.swift; sourceTree = "<group>"; };
 		59BF2B446D8F7FB93F667C7B /* PostcardHuntUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostcardHuntUITests.swift; sourceTree = "<group>"; };
 		5F8F09E73EEB0A517550CA65 /* TrailDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailDetailView.swift; sourceTree = "<group>"; };
+		609CF94A7970AE12F282A603 /* CountryTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryTheme.swift; sourceTree = "<group>"; };
 		66AD48E7688AB419122EC4C4 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		6A891F3C70FF7BCBC954476D /* ContentConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentConfig.swift; sourceTree = "<group>"; };
 		784FCF90AF605A6480FC91FB /* StampMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StampMark.swift; sourceTree = "<group>"; };
@@ -117,6 +125,7 @@
 			isa = PBXGroup;
 			children = (
 				CACA6DF5D648D28CAF77E42A /* ContentPayload.swift */,
+				609CF94A7970AE12F282A603 /* CountryTheme.swift */,
 				A1B39D8364B0DAE2A340A6FB /* PhotoCredit.swift */,
 				CCD8BB3F8C240D53DC7D99DF /* Trail.swift */,
 			);
@@ -128,6 +137,7 @@
 			children = (
 				55461FF94ECDBF406251A635 /* AppStoreReadinessTests.swift */,
 				467711A6D1E0E603B3143325 /* ContentStoreTests.swift */,
+				37F00EAB2E9C030FDCAE418C /* HomeThemeTests.swift */,
 				3293AC234B3CA5C3A82D85AC /* ShareCardTests.swift */,
 				FF0797D2447D8E7D021F28BF /* TrailStoreTests.swift */,
 			);
@@ -174,7 +184,9 @@
 			isa = PBXGroup;
 			children = (
 				588B64D7105BB77D37983DD8 /* FillPhoto.swift */,
+				065ADF9A1154634336619837 /* HomeThemeBackground.swift */,
 				784FCF90AF605A6480FC91FB /* StampMark.swift */,
+				1A1A358DDB56228D74EEBCD6 /* StampToken.swift */,
 				05DC41DCB2913E423F445FC0 /* TrailMapView.swift */,
 			);
 			path = Components;
@@ -360,8 +372,10 @@
 				79E78EF6D56BFDCE4C6796DC /* ContentConfig.swift in Sources */,
 				BD742F1B0B97B09C1560BEDF /* ContentPayload.swift in Sources */,
 				6D7B9BDE424259C511B45970 /* ContentStore.swift in Sources */,
+				431049EEDF6BFE47313027FB /* CountryTheme.swift in Sources */,
 				EFB8AF2BEFA57FE8437DAA5A /* CreditsView.swift in Sources */,
 				21CB8CB850442F769062D51E /* FillPhoto.swift in Sources */,
+				B20AB9235AF21883B15CBC1C /* HomeThemeBackground.swift in Sources */,
 				1531CB9154FA2F3CFDAA3CC4 /* HomeView.swift in Sources */,
 				53066B085633401363E3F017 /* HuntFlowView.swift in Sources */,
 				43A20B19986190891A32A952 /* ImagePicker.swift in Sources */,
@@ -374,6 +388,7 @@
 				7DBA1F3023D094C34CBCDD50 /* RootView.swift in Sources */,
 				DF62E9F6DE46C82207FDB8B3 /* StampBookView.swift in Sources */,
 				452C2D69D363839082F81994 /* StampMark.swift in Sources */,
+				AD316651CF7941D1BE446B46 /* StampToken.swift in Sources */,
 				E13CF06F9048523FF22C7790 /* Trail.swift in Sources */,
 				4378C09E9ADDB7CF94B5BB92 /* TrailDetailView.swift in Sources */,
 				B618304578D571AA617B89E8 /* TrailMapView.swift in Sources */,
@@ -387,6 +402,7 @@
 			files = (
 				0D513B34578F8403665F6340 /* AppStoreReadinessTests.swift in Sources */,
 				5CDC9A77B18689139FC6BF4F /* ContentStoreTests.swift in Sources */,
+				1ADA22EBE28BD759E907B87B /* HomeThemeTests.swift in Sources */,
 				B676C5C92508B0A2C1F4EFFD /* ShareCardTests.swift in Sources */,
 				1905F4E99D34D817F24B09EF /* TrailStoreTests.swift in Sources */,
 			);
@@ -487,6 +503,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -519,12 +536,13 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = en;
 				DEVELOPMENT_TEAM = KFF8Y4M8J5;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -546,6 +564,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -632,6 +651,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -664,12 +684,13 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = en;
 				DEVELOPMENT_TEAM = KFF8Y4M8J5;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -684,6 +705,7 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;

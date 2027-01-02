@@ -1,10 +1,45 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T03:54:55Z",
+  "updatedAt": "2027-01-02T15:10:52Z",
+  "themes": [
+    {
+      "code": "HK",
+      "name": "Hong Kong",
+      "tagline": "Field notes from Hong Kong",
+      "sceneImage": "theme-hk-scene.png",
+      "patternImage": "theme-hk-pattern.png",
+      "palette": {
+        "backgroundTop": "#F6CCA2",
+        "backgroundBottom": "#F4EAD8",
+        "ink": "#153D35",
+        "inkSoft": "#51675E",
+        "card": "#FFFCF4",
+        "cardInk": "#153D35",
+        "cardInkSoft": "#51675E",
+        "accent": "#E45B39",
+        "accentDeep": "#BF4528",
+        "gold": "#D5AC56",
+        "teal": "#1F7767",
+        "mint": "#DCEAE2",
+        "line": "#D8CDB7",
+        "collection": "#153D35",
+        "collectionInk": "#FFF9ED"
+      },
+      "ranks": [
+        "Curious Wanderer",
+        "Postcard Hunter",
+        "Neighbourhood Explorer",
+        "Trail Collector",
+        "City Explorer",
+        "Hong Kong Chronicler"
+      ]
+    }
+  ],
   "trails": [
     {
       "id": "sham-shui-po-001",
       "number": 1,
+      "countryCode": "HK",
       "city": "Hong Kong",
       "title": "Sham Shui Po",
       "chineseName": "深水埗",
@@ -214,6 +249,7 @@
     {
       "id": "central-sheung-wan-002",
       "number": 2,
+      "countryCode": "HK",
       "city": "Hong Kong",
       "title": "Central & Sheung Wan",
       "chineseName": "中環・上環",
@@ -415,6 +451,7 @@
     {
       "id": "yau-ma-tei-jordan-003",
       "number": 3,
+      "countryCode": "HK",
       "city": "Hong Kong",
       "title": "Yau Ma Tei & Jordan",
       "chineseName": "油麻地・佐敦",
@@ -617,6 +654,7 @@
     {
       "id": "kowloon-city-004",
       "number": 4,
+      "countryCode": "HK",
       "city": "Hong Kong",
       "title": "Kowloon City",
       "chineseName": "九龍城",

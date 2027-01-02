@@ -9,7 +9,7 @@ This is a practical checklist, not legal advice. Check the current [App Store Re
 | Item | State |
 |---|---|
 | Bundle ID | `com.ianchoi.postcardhunt` |
-| Version / build | `1.0` (build `1`) |
+| Version / build | `1.0` (build `2`) — build 2 is the first build with the redesigned Home |
 | App icon | 1024 × 1024 (`AppIcon-1024.png`) |
 | Permission strings | Camera, Photo Library, Location When In Use |
 | Privacy manifest | `PrivacyInfo.xcprivacy`: no tracking, no collected data, UserDefaults reason `CA92.1` |
@@ -22,7 +22,9 @@ This is a practical checklist, not legal advice. Check the current [App Store Re
 | Live content feed | `https://ianchoi319.github.io/postcard-hunt/content/trails.json` |
 | Screenshots | 1206 × 2622 (the required “iPhone with Dynamic Island (medium display)” slot) |
 | Signing | `project.yml` sets `DEVELOPMENT_TEAM: KFF8Y4M8J5` and automatic signing — verify in Xcode |
-| Tests | 20 unit + 7 UI tests passing (Debug); unsigned Release archive builds |
+| Tests | 27 unit + 8 UI tests passing (Debug); signed Release archive + App Store IPA build cleanly (no orientation warning) |
+| Home redesign | Quest-board Home with **Your next hunt**, stamp track, direct **Continue hunt**, **Choose your hunt** grid and collection card; Hong Kong theme (harbour scene + motif pattern) |
+| Country theming | Home follows the selected trail's `countryCode`; manifest `themes` supplies palette, artwork, tagline and rank names; country switcher appears with 2+ countries |
 | Real-device camera / TestFlight test | **Not done yet — required** |
 
 ## 1. Create the App Store Connect record
@@ -102,8 +104,8 @@ App Store Connect → **My Apps → + → New App**:
 
 Apple’s required slot is **iPhone with Dynamic Island (medium display)**, portrait **1206 × 2622** (see [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)). The files in [`docs/screenshots/`](docs/screenshots/) are already that size. Suggested order for the first submission (6–8 images):
 
-1. `01-home.png` — Home, “Find the city, one postcard at a time.”
-2. `19-more-trails.png` — More ways to wander (four trails).
+1. `01-home.png` — Home: “Your next hunt” on the Hong Kong quest board.
+2. `19-more-trails.png` — Home: “Choose your hunt” (all four trails).
 3. `03-hunt-first-stop.png` — A hunt stop: reference postcard, clue, story.
 4. `04-photo-ready.png` — Photo added, ready to claim the stamp.
 5. `07-map.png` — Route map with numbered pins.
@@ -111,7 +113,7 @@ Apple’s required slot is **iPhone with Dynamic Island (medium display)**, port
 7. `06-recap.png` — Trail recap and share sheet.
 8. `30-jade-market-hunt.png` — Jade Market (Trail 003).
 
-Use the refreshed files from the latest test run. Up to 10 screenshots are allowed; captions are optional. No other device sizes are required for an iPhone-only app.
+Also useful: `36-home-quest-board.png` (quest board) and `37-hunt-direct-from-home.png` (Continue hunt → next stop). Use the refreshed files from the latest test run. Up to 10 screenshots are allowed; captions are optional. No other device sizes are required for an iPhone-only app.
 
 ## 5. App Privacy answers
 
@@ -135,7 +137,7 @@ Suggested answers — confirm against Apple’s current definitions before submi
 
 > No account or login is required.
 >
-> Core flow: Home → Start the hunt (or tap a stop) → add a photo with the camera or choose one from the photo library → Claim this postcard → collect the stamp. Finishing all stops opens the recap and share poster.
+> Core flow: Home → Continue hunt (or open a trail and tap a stop) → add a photo with the camera or choose one from the photo library → Claim this postcard → collect the stamp. Finishing all stops opens the recap and share poster. The Home backdrop and palette follow the trail's country theme (Hong Kong in this build); all theme data is included in the same manifest and falls back to the bundled Hong Kong theme offline.
 >
 > Trail copy and reference photos are loaded from https://ianchoi319.github.io/postcard-hunt/content/trails.json. If GitHub Pages is unreachable the app uses the bundled copy of the same four trails. Content can be updated remotely without a new build.
 >
@@ -156,12 +158,13 @@ Camera and the ghost overlay have only been compile-tested in the simulator, so 
 - [ ] Photo library: choose a photo; add/change photo menu works; cancel works; denied permission is handled gracefully.
 - [ ] Location: permission prompt; user location on map; live distance updates; “You’re here” state.
 - [ ] All 4 trails open; stop rows start at the tapped stop; map pins/route; Jade Market & Hoi Sham Park details and photos.
+- [ ] Home shows the redesigned quest board on the Hong Kong theme: “Your next hunt”, next stop, stamp track, **Continue hunt** opening the next uncompleted stop, the 2 × 2 **Choose your hunt** grid with CURRENT / DONE / NEW chips, the collection card and (on a fresh install) the three-step onboarding strip. Re-open a completed hunt from Home and confirm **See your postcards** opens the recap.
 - [ ] **Use sample photo is absent** in the Release build.
 - [ ] Finish a trail → recap → share poster renders and the iOS share sheet works.
 - [ ] Stamps → Reset all trails clears stamps/photos.
 - [ ] Offline test: relaunch in airplane mode → previously saved/cached content still works; fresh install offline uses the bundled snapshot.
 - [ ] Remote update test: after launch, change a tagline in `docs/content/trails.json`, publish, and confirm it appears on next launch or **Check for updates** (revert afterwards if it was a test).
-- [ ] Check layout on a Dynamic Island device: Home hero, hunt header, map route panel, stamp book, Credits.
+- [ ] Check layout on a Dynamic Island device: Home quest board (scene behind the title, cards, grid, collection card), hunt header, map route panel, stamp book, Credits.
 - [ ] Confirm Credits shows the Privacy policy and Support links, and both pages load.
 
 ## 9. After approval — content updates vs app updates
@@ -183,7 +186,7 @@ Installed apps fetch the new manifest on next launch/foreground or **Credits →
 
 - [ ] Decide pricing (free vs paid); complete any agreements/tax/banking in App Store Connect.
 - [ ] Create the App Store Connect app record (§1).
-- [ ] Confirm signing team `KFF8Y4M8J5` (or your preferred team) and archive/upload in Xcode (§2).
+- [ ] Confirm signing team `KFF8Y4M8J5` (or your preferred team) and upload **build 2** (the rebuilt `build/PostcardHunt-export/PostcardHunt.ipa` or a fresh Xcode archive) (§2).
 - [ ] Run the physical-device/TestFlight checklist (§8) — especially camera.
 - [ ] Fill App Privacy, age rating, export compliance, pricing and availability (§5–6).
 - [ ] Upload the 1206 × 2622 screenshots, paste the listing copy and review notes (§3–4, §7).

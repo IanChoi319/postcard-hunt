@@ -32,6 +32,7 @@ enum ContentStoreError: LocalizedError {
 @MainActor
 final class ContentStore: ObservableObject {
     @Published private(set) var trails: [Trail]
+    @Published private(set) var themes: [CountryTheme]
     @Published private(set) var updatedAt: String
     @Published private(set) var source: ContentSource
     @Published private(set) var lastRefreshError: String?
@@ -44,6 +45,7 @@ final class ContentStore: ObservableObject {
     private let cacheDirectory: URL
     private let imageCache = NSCache<NSString, UIImage>()
     private var inFlightImages: [String: Task<UIImage?, Never>] = [:]
+    private var inFlightThemeImages: [String: Task<UIImage?, Never>] = [:]
 
     init(manifestURL: URL? = ContentConfig.manifestURL,
          session: URLSession = .shared,
@@ -57,6 +59,7 @@ final class ContentStore: ObservableObject {
             fatalError("Postcard Hunt is missing its bundled trails.json fallback. Run scripts/publish_content.py.")
         }
         self.trails = bundled.trails
+        self.themes = Self.resolvedThemes(from: bundled)
         self.updatedAt = bundled.updatedAt
         self.source = .bundled
 
@@ -66,6 +69,7 @@ final class ContentStore: ObservableObject {
         // configured to fetch from a manifest URL (not for offline-only builds).
         if manifestURL != nil, let cached = Self.loadCachedPayload(from: cache) {
             self.trails = cached.trails
+            self.themes = Self.resolvedThemes(from: cached)
             self.updatedAt = cached.updatedAt
             self.source = .cache
         }
@@ -80,6 +84,36 @@ final class ContentStore: ObservableObject {
         trails.first { $0.id == id }
     }
 
+    // MARK: - Country themes
+
+    var defaultTheme: CountryTheme { themes.first ?? .hongKong }
+
+    /// Resolves a trail's country theme, falling back to the first available theme.
+    func theme(for code: String?) -> CountryTheme {
+        if let code, let match = themes.first(where: { $0.code == code }) {
+            return match
+        }
+        return defaultTheme
+    }
+
+    /// Country code for a trail. Older cached manifests have no countryCode;
+    /// those trails belong to the first theme (Hong Kong in current content).
+    func countryCode(for trail: Trail) -> String {
+        trail.countryCode ?? defaultTheme.code
+    }
+
+    /// Themes that actually have at least one trail, in manifest order.
+    func themesWithTrails() -> [CountryTheme] {
+        let codes = Set(trails.map { countryCode(for: $0) })
+        let matched = themes.filter { codes.contains($0.code) }
+        return matched.isEmpty ? [defaultTheme] : matched
+    }
+
+    private static func resolvedThemes(from payload: ContentPayload) -> [CountryTheme] {
+        if let themes = payload.themes, !themes.isEmpty { return themes }
+        return [.hongKong]
+    }
+
     var imageVersion: String { updatedAt }
 
     /// A filesystem-safe token derived from `updatedAt`; used to version image
@@ -89,6 +123,19 @@ final class ContentStore: ObservableObject {
         let filtered = updatedAt.unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) }
         let token = String(String.UnicodeScalarView(filtered))
         return token.isEmpty ? "current" : String(token.prefix(40))
+    }
+
+    /// URL for a country-theme art asset under `content/themes/`.
+    func themeAssetURL(for filename: String) -> URL? {
+        guard let base = manifestURL?.deletingLastPathComponent() else { return nil }
+        let fileURL = base
+            .appendingPathComponent("themes", isDirectory: true)
+            .appendingPathComponent(filename)
+        guard var components = URLComponents(url: fileURL, resolvingAgainstBaseURL: true) else {
+            return fileURL
+        }
+        components.queryItems = [URLQueryItem(name: "v", value: imageVersionToken)]
+        return components.url
     }
 
     func imageURL(for name: String) -> URL? {
@@ -135,6 +182,7 @@ final class ContentStore: ObservableObject {
 
             let versionChanged = payload.updatedAt != updatedAt
             trails = payload.trails
+            themes = Self.resolvedThemes(from: payload)
             updatedAt = payload.updatedAt
             source = .remote
             lastRefreshError = nil
@@ -142,7 +190,10 @@ final class ContentStore: ObservableObject {
             if versionChanged {
                 imageCache.removeAllObjects()
                 inFlightImages.removeAll()
+                inFlightThemeImages.removeAll()
                 removeStaleImageDirectories()
+                // The theme may have changed the effective country; nothing else to
+                // reset here because AppState resolves its trail against the new data.
             }
         } catch {
             lastRefreshError = error.localizedDescription
@@ -214,6 +265,74 @@ final class ContentStore: ObservableObject {
         "\(imageVersionToken)|\(name)"
     }
 
+    // MARK: - Theme artwork
+
+    /// Fast synchronous theme art: current-version memory cache, then bundled
+    /// asset. Used as a placeholder while the remote version loads.
+    func cachedThemeImage(filename: String) -> UIImage? {
+        if let cached = imageCache.object(forKey: themeCacheKey(filename) as NSString) {
+            return cached
+        }
+        return UIImage(named: CountryTheme.assetName(from: filename))
+    }
+
+    /// Loads country-theme artwork: memory → disk → `content/themes/<filename>`
+    /// → bundled asset. Remote art wins over the bundled fallback so a theme
+    /// can be updated or added without a release.
+    func loadThemeImage(filename: String) async -> UIImage? {
+        let key = themeCacheKey(filename)
+        if let cached = imageCache.object(forKey: key as NSString) {
+            return cached
+        }
+        if let existing = inFlightThemeImages[filename] {
+            return await existing.value
+        }
+
+        let token = imageVersionToken
+        let fallback = UIImage(named: CountryTheme.assetName(from: filename))
+        let diskURL = diskThemeURL(filename: filename, token: token)
+        let remoteURL = themeAssetURL(for: filename)
+        let session = self.session
+
+        let task = Task<UIImage?, Never> { [weak self] in
+            if let data = await Self.readData(at: diskURL), let image = UIImage(data: data) {
+                return image
+            }
+            guard let remoteURL else { return fallback }
+            var request = URLRequest(url: remoteURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+            request.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+            if let (data, response) = try? await session.data(for: request),
+               let http = response as? HTTPURLResponse,
+               (200...299).contains(http.statusCode),
+               let image = UIImage(data: data) {
+                if self?.imageVersionToken == token {
+                    await Self.writeData(data, to: diskURL)
+                }
+                return image
+            }
+            return fallback
+        }
+
+        inFlightThemeImages[filename] = task
+        let image = await task.value
+        inFlightThemeImages[filename] = nil
+        if let image {
+            imageCache.setObject(image, forKey: key as NSString)
+        }
+        return image
+    }
+
+    private func themeCacheKey(_ filename: String) -> String {
+        "theme|\(imageVersionToken)|\(filename)"
+    }
+
+    func diskThemeURL(filename: String, token: String? = nil) -> URL {
+        cacheDirectory
+            .appendingPathComponent("themes", isDirectory: true)
+            .appendingPathComponent(token ?? imageVersionToken, isDirectory: true)
+            .appendingPathComponent(filename)
+    }
+
     func diskImageURL(named name: String, token: String? = nil) -> URL {
         cacheDirectory
             .appendingPathComponent("images", isDirectory: true)
@@ -222,12 +341,14 @@ final class ContentStore: ObservableObject {
     }
 
     private func removeStaleImageDirectories() {
-        let root = cacheDirectory.appendingPathComponent("images", isDirectory: true)
-        guard let entries = try? FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil) else {
-            return
-        }
-        for entry in entries where entry.lastPathComponent != imageVersionToken {
-            try? FileManager.default.removeItem(at: entry)
+        for folder in ["images", "themes"] {
+            let root = cacheDirectory.appendingPathComponent(folder, isDirectory: true)
+            guard let entries = try? FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil) else {
+                continue
+            }
+            for entry in entries where entry.lastPathComponent != imageVersionToken {
+                try? FileManager.default.removeItem(at: entry)
+            }
         }
     }
 

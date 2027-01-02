@@ -4,7 +4,7 @@
 
 Pick up a curated walking trail. At each stop you get a real place, a tiny story, a clue and a postcard to recreate with your camera. Add your shot, claim the stamp, and keep a local stamp book — then share a postcard sheet when you're done.
 
-> Status: **v1.0** is prepared for App Store submission (not yet uploaded or submitted). See [APPSTORE.md](APPSTORE.md) for the submission checklist, store copy and TestFlight device test plan.
+> Status: **v1.0 (build 2)** is prepared for App Store submission (not yet uploaded or submitted). Build 2 adds the redesigned quest-board Home and the Hong Kong country theme. See [APPSTORE.md](APPSTORE.md) for the submission checklist, store copy and TestFlight device test plan.
 
 Trail copy, stops, photo credits and reference photos are **served from GitHub Pages**, so new stops, copy fixes and photo swaps can go live without rebuilding or resubmitting the app. The app still ships a bundled snapshot as its offline fallback.
 
@@ -31,8 +31,9 @@ Every stop has a real location, a paragraph of context, a photo prompt and a cre
 
 ## What’s in this build
 
-- **Home** — editorial intro, selected-trail hero, **More ways to wander** carousel, how-it-works, progress.
-- **Trail switching** — choose a trail from the Home carousel, the Map title menu, or the Stamp Book menu. Selection persists between launches.
+- **Home — quest board** — a themed **Your next hunt** card shows the current trail, the next stop, a visual stamp track and the one primary action (**Continue hunt**, which jumps straight into the next uncompleted stop; a completed hunt opens the recap). Below it, **Choose your hunt** is a 2-column grid of every trail in the selected country with stamp mini-tracks and CURRENT / DONE / NEW chips, followed by a collection card showing total stamps, hunts complete and your rank. A compact three-step **How a hunt works** strip appears for new players until the first stamp.
+- **Hong Kong theme + country theming** — Home follows the selected country: the HK theme adds a golden-hour harbour scene (skyline, Peak ridge, junk boat, Star Ferry), a subtle HK motif pattern, a warm palette and HK rank names (*Curious Wanderer → Hong Kong Chronicler*). Each trail carries a `countryCode`; the manifest's `themes` list supplies colours, artwork, tagline and rank names. When more than one country has trails, a country switcher appears under the title. Other tabs keep their existing palette in this pass; themes are Home-first.
+- **Trail switching** — choose a trail from the Home **Choose your hunt** grid, the Map title menu, or the Stamp Book menu. The selected trail and country persist between launches.
 - **Trail detail** — route map preview, stop list with photos, start/continue state, tips.
 - **Hunt flow** — one stop at a time: reference postcard, clue, story, photo prompt, live distance, add photo, claim stamp.
 - **Photo capture** — camera (device) or photo library, with a translucent **ghost reference overlay** on the camera; a "Use sample photo" option for simulator testing.
@@ -40,7 +41,7 @@ Every stop has a real location, a paragraph of context, a photo prompt and a cre
 - **Map tab** — numbered pins, route line, user location, route pills and progress for the selected trail; trail-menu in the header.
 - **Stamp book** — one card per stop (collected photos or dashed empty frames), progress ring and trail menu.
 - **Recap + share** — “<Trail>, collected.” grid for the current trail; a generated **1080 × 1350 share poster** via `ImageRenderer` and the system share sheet.
-- **Remote trail content** — loads `trails.json` and its photos from GitHub Pages at launch, caches them, and falls back to the bundled snapshot offline. New trails, copy fixes and photo swaps need no app release.
+- **Remote trail content** — loads `trails.json`, its photos and country theme artwork from GitHub Pages at launch, caches them, and falls back to the bundled snapshot offline. New trails, countries, copy fixes and photo swaps need no app release.
 - **Credits** — all 32 photo sources and licences, map data, safety note, plus the current content source/date and a **Check for updates** button.
 - **Persistence** — stamps and photos survive relaunch in the app's Documents folder. Reset all trails from the stamp book.
 
@@ -48,7 +49,8 @@ Every stop has a real location, a paragraph of context, a photo prompt and a cre
 
 | | |
 |---|---|
-| ![Home](docs/screenshots/01-home.png) **Home** | ![More trails](docs/screenshots/19-more-trails.png) **More ways to wander** |
+| ![Home](docs/screenshots/01-home.png) **Home · Your next hunt (HK quest board)** | ![Choose your hunt](docs/screenshots/19-more-trails.png) **Home · Choose your hunt** |
+| ![Home CTA](docs/screenshots/36-home-quest-board.png) **Home quest board** | ![Direct hunt start](docs/screenshots/37-hunt-direct-from-home.png) **Continue hunt → next stop** |
 | ![Trail detail](docs/screenshots/20-central-detail.png) **Trail 002 detail** | ![Central hunt](docs/screenshots/21-central-hunt.png) **Hunt · Central Market** |
 | ![Central map](docs/screenshots/22-central-map.png) **Trail 002 map** | ![Yau map](docs/screenshots/23-yau-map.png) **Trail 003 map** |
 | ![Kowloon City map](docs/screenshots/26-kowloon-city-map.png) **Trail 004 map** | ![Kowloon City hunt](docs/screenshots/28-kowloon-city-hunt.png) **Hunt · Hau Wong Temple** |
@@ -146,11 +148,12 @@ xcodegen generate
   - `PostcardHuntUITests/testYauMaTeiAndKowloonCityTrailsFromMap`
   - `PostcardHuntUITests/testSwappedStopsJadeMarketAndHoiShamPark`
   - `PostcardHuntUITests/testCreditsShowsContentSourceAndPhotoCredits`
+  - `PostcardHuntUITests/testHomeQuestBoardAndDirectHuntStart`
 
 ## Tests
 
-- **20 unit tests** — trail metadata, 4-trail catalogue and unique stop IDs, all 31 images present, credits covering every image, bundled manifest matching the published `docs/content/trails.json`, progress persistence, duplicate completion, reset, first-uncompleted logic, share-poster rendering at 1080 × 1350; content-store tests for remote refresh, versioned image URLs, disk/memory caching, bundled image fallback when offline, rejecting malformed or duplicate-ID manifests and server errors without losing current content, and URL safety; plus App Store readiness tests for the bundled `PrivacyInfo.xcprivacy` (UserDefaults reason CA92.1, no tracking, no collected data), permission strings and `ITSAppUsesNonExemptEncryption`.
-- **7 UI tests** — full Sham Shui Po hunt → recap → map → stamp book; empty state and lower hunt; lower trail detail; Home carousel → Trail 002 detail → hunt → map; Map trail menu → Trail 003 → detail/hunt → Trail 004 → detail/hunt; the two swapped stops — Trail 003 Jade Market (`STOP 07 / 08`) and Trail 004 Hoi Sham Park (`STOP 07 / 07`) opened from their stop rows; and Credits showing the content source, photo licences and the privacy & support links.
+- **27 unit tests** — trail metadata, 4-trail catalogue and unique stop IDs, all 31 images present, credits covering every image, bundled manifest matching the published `docs/content/trails.json`, progress persistence, duplicate completion, reset, first-uncompleted logic, share-poster rendering at 1080 × 1350; content-store tests for remote refresh, versioned image URLs, disk/memory caching, bundled image fallback when offline, rejecting malformed or duplicate-ID manifests and server errors without losing current content, and URL safety; App Store readiness tests for the bundled `PrivacyInfo.xcprivacy` (UserDefaults reason CA92.1, no tracking, no collected data), permission strings and `ITSAppUsesNonExemptEncryption`; and **7 theme tests** — rank thresholds, custom country rank names, the bundled HK theme and its artwork, validation rejecting an unknown `countryCode` or bad palette colour, legacy manifests without `themes` falling back to Hong Kong, remote theme-art loading/caching/fallback with versioned URLs, and selecting a second country (a stubbed Tokyo manifest) with persistence across launches.
+- **8 UI tests** — full Sham Shui Po hunt → recap → map → stamp book; empty state and lower hunt; lower trail detail; Home trail card → Trail 002 detail → hunt → map; Map trail menu → Trail 003 → detail/hunt → Trail 004 → detail/hunt; the two swapped stops — Trail 003 Jade Market (`STOP 07 / 08`) and Trail 004 Hoi Sham Park (`STOP 07 / 07`) opened from their stop rows; Credits showing the content source, photo licences and the privacy & support links; and Home quest board → **Continue hunt** opening the hunt directly at the next stop (`STOP 01 / 08`, Apliu Street).
 
 ## Project shape
 
@@ -159,18 +162,19 @@ PostcardHunt.xcodeproj       Generated Xcode project (open this)
 project.yml                  XcodeGen source for the project
 PostcardHunt/
   App/                       App entry point
-  Models/                    Trail / TrailStop, PhotoCredit, ContentPayload (Codable, validation, bundled loader)
-  State/                     ContentStore (remote fetch/cache/images), TrailStore, AppState
+  Models/                    Trail / TrailStop, PhotoCredit, CountryTheme (palette, ranks, theme art), ContentPayload (Codable, validation, bundled loader)
+  State/                     ContentStore (remote fetch/cache/images/themes), TrailStore, AppState (selected trail + country)
   Services/                  ContentConfig (manifest URL), LocationManager, camera/library image picker
   Theme/Palette.swift        Colours, fonts, paper background, buttons
-  Views/                     Home, TrailDetail, HuntFlow, MapTab, StampBook, Recap, Credits
-  Components/                TrailMapView, StampMark, FillPhoto
-  Resources/trails.json      Offline fallback snapshot, synced from docs/content
+  Views/                     Home (quest board), TrailDetail, HuntFlow, MapTab, StampBook, Recap, Credits
+  Components/                TrailMapView, StampMark, FillPhoto, HomeThemeBackground (gradient/pattern/scene), StampToken
+  Resources/trails.json      Offline fallback snapshot, synced from docs/content (includes themes + countryCode)
   Resources/PrivacyInfo.xcprivacy  Privacy manifest (UserDefaults CA92.1; no tracking/collection)
-  Resources/Assets.xcassets  App icon, accent, 31 stop photos + Sham hero (offline fallback)
-PostcardHuntTests/           20 unit tests
-PostcardHuntUITests/         7 UI tests (with screenshot attachments)
-docs/content/                Published manifest + images (GitHub Pages serves /docs)
+  Resources/Assets.xcassets  App icon, accent, 31 stop photos + Sham hero, bundled HK theme scene/pattern (offline fallback)
+PostcardHuntTests/           27 unit tests (incl. HomeThemeTests)
+PostcardHuntUITests/         8 UI tests (with screenshot attachments)
+docs/content/                Published manifest + images + themes/ (GitHub Pages serves /docs)
+design/home-redesign/        Approved Home design: DESIGN.md, HK mockups, SVG theme artwork
 docs/privacy.html            Privacy policy (linked from Credits & App Store Connect)
 docs/support.html            Support & FAQ page
 docs/screenshots/            Screens from the simulator
@@ -181,11 +185,12 @@ CREDITS.md                   Generated photo licences and map data
 
 ## Implementation notes
 
-- **Architecture:** `ContentStore` (catalogue + images), `AppState` (selected trail), `TrailStore` (stamps/photos) and `LocationManager` are injected as environment objects from the app root. There is no compiled trail copy: all trail data comes from `trails.json`.
+- **Architecture:** `ContentStore` (catalogue + images + themes), `AppState` (selected trail + country), `TrailStore` (stamps/photos) and `LocationManager` are injected as environment objects from the app root. There is no compiled trail copy: all trail data comes from `trails.json`.
+- **Home quest board + country themes (Home scope):** `HomeView` is driven by the selected trail's `countryCode` → `CountryTheme` (palette, scene/pattern art, tagline, rank names). `HomeThemeBackground.swift` paints the gradient, tiled pattern and 300 pt scene; `StampToken.swift` draws the stamp track. The manifest's `themes` array is optional and `countryCode` is optional, so older cached manifests still decode and fall back to the built-in Hong Kong theme; a remote-only country theme loads its scene/pattern from `<manifest folder>/themes/<file>?v=<token>` (cached by content version; HK ships bundled as an offline fallback). Countries with trails get a switcher when there are two or more; choosing one selects its first trail (or keeps the current trail if it belongs to that country). Only Home uses the theme palette in this pass — Trail Detail, Hunt, Map, Stamp Book and Recap keep the existing look.
 - **Content delivery:** the manifest URL is resolved from `--content-url`, `CONTENT_MANIFEST_URL`, an optional Info.plist key, or `ContentConfig.productionManifestURL` (a placeholder is treated as unset). `ContentStore` starts synchronously from the bundled snapshot or the last cached manifest, then fetches at launch and on foreground (throttled) with `.reloadIgnoringLocalCacheData`. A manifest is only applied after schema validation; failures keep the current content and record `lastRefreshError`. Valid manifests are cached at `Application Support/PostcardHuntContent/trails.json`.
 - **Remote images:** `imageURL(for:)` resolves `<manifest folder>/images/<name>.jpg?v=<updatedAt token>`. Images are fetched with a custom loader, held in an `NSCache` and stored under `Application Support/PostcardHuntContent/images/<token>/`. A remote image always wins over the bundled asset (so swapped photos arrive without a release); when offline or if the fetch fails, the bundled asset is shown. Changing `updatedAt` invalidates the old image cache. `FillPhoto` shows the cached/bundled image immediately and swaps in the current remote version when it arrives.
-- **Validation & publishing:** `scripts/publish_content.py` validates IDs, numbering, copy, coordinates, image files, credit coverage and sync state, bumps `updatedAt`, copies the manifest to `PostcardHunt/Resources/trails.json` and regenerates `CREDITS.md`. The same manifest is the single source of truth for stops, credits and photos.
-- **Trail switching:** `AppState.selectedTrailID` is persisted in `UserDefaults` (`postcardhunt.selectedTrailID`). The Map title, Home hero, Stamp Book and Recap all follow the selection. Trail detail selects its trail when opened. If a remote update removes the selected trail, the app falls back to the first trail.
+- **Validation & publishing:** `scripts/publish_content.py` validates IDs, numbering, copy, coordinates, image files, credit coverage, theme codes/ranks/palette hex values/artwork files, trail `countryCode` matches and sync state, bumps `updatedAt`, copies the manifest to `PostcardHunt/Resources/trails.json` and regenerates `CREDITS.md`. The same manifest is the single source of truth for stops, credits, photos and country themes. Adding a new country is content-only: add its theme entry + `docs/content/themes/` artwork + trails with `countryCode`, then publish and push.
+- **Trail & country selection:** `AppState.selectedTrailID` and `postcardhunt.selectedCountryCode` are persisted in `UserDefaults`. The Map title, Home quest board, Stamp Book and Recap follow the selection. Trail detail selects its trail (and country) when opened. If a remote update removes the selected trail, the app falls back to the first trail; `--reset-progress` clears both.
 - **Persistence:** `trail-state.json` + JPEGs in `Documents/PostcardPhotos/`; writes are atomic. Photos are downscaled to 1600 px on save. Stop IDs are unique across all trails (e.g. `csw-*`, `ymt-*`, `kcc-*`).
 - **Map:** SwiftUI `Map` (iOS 17 APIs), `MapPolyline` for the route, custom numbered `Annotation` pins, `UserAnnotation`. Closely spaced stops are **nudged slightly on the map only** so all numbers stay readable — directions and distances still use the real stop coordinates. Each trail's full-screen map camera is zoomed out and shifted south to leave room for the header and route panel.
 - **Hunt entry:** the CTA and every stop row open `HuntFlowView` through a fresh `HuntRequest` identity, so tapping any stop starts the hunt at that stop rather than falling back to stop 1.
@@ -197,11 +202,12 @@ CREDITS.md                   Generated photo licences and map data
 
 ## Known limitations / what is fake
 
-- Four curated trails; no search, accounts, payments, sync or moderation. Content is maintained by editing JSON/images, not through an admin UI.
+- Four curated trails, all in Hong Kong; no search, accounts, payments, sync or moderation. Content is maintained by editing JSON/images, not through an admin UI.
+- Country theming currently applies to **Home only**; the other tabs keep the original palette. Adding a country is content-only, but its theme artwork only appears offline after shipping it in a build (the Hong Kong theme is bundled; other themes load remotely and cache).
 - Content updates are pull-based: the app checks at launch, on foreground, or from **Credits → Check for updates**. There is no push notification when a new trail is published.
 - The live content feed is at `https://ianchoi319.github.io/postcard-hunt/content/trails.json`. If GitHub Pages is unreachable, the app uses the last cached or bundled copy. Renaming the repo or account needs a new app build to update `productionManifestURL`.
 - Photos added remotely after a release work online and cache on the device for offline use, but they are not part of the bundled offline fallback until the next app build includes them as assets.
-- **Not yet uploaded or submitted to the App Store.** The remaining manual steps are the App Store Connect record, a physical-device/TestFlight pass, and archive/upload from Xcode — see [APPSTORE.md](APPSTORE.md).
+- **Not yet uploaded or submitted to the App Store.** Build 1 was prepared earlier; **build 2** (iPhone-only, Home redesign + HK theme) is the build to upload. The remaining manual steps are the App Store Connect record, a physical-device/TestFlight pass, and uploading the build — see [APPSTORE.md](APPSTORE.md).
 - Camera capture and the ghost overlay are written for device but only compile-tested here (no physical device in this session); test them on TestFlight before submitting.
 - Location is informational; it doesn't block a claim if you're far away.
 - Pins are approximate; close pairs are nudged for legibility. Check whether a specific venue is open before travelling.
@@ -210,12 +216,13 @@ CREDITS.md                   Generated photo licences and map data
 
 ## Next build steps
 
-1. Test v1.0 on a physical iPhone via TestFlight (camera, ghost overlay, photo library, location, share sheet, offline) and submit it to the App Store.
+1. Upload **build 2** to App Store Connect, test v1.0 on a physical iPhone via TestFlight (camera, ghost overlay, photo library, location, share sheet, offline, themed Home) and submit it to the App Store.
 2. Add more Hong Kong trails (e.g. Sai Kung, Stanley, Cheung Chau, Aberdeen) as content updates — no rebuild needed; add credited photos and run the publish script.
+3. Add another country when ready: add a `themes` entry (palette, scene + pattern art, ranks), set `countryCode` on its trails, publish and push. The Home theme and country switcher update without an app release; bundle its artwork in a later build if offline support is wanted.
 3. Field-test a trail with 5–10 people: completion rate, “would you pay HK$48 for another?”, most-shared stop.
 4. Add photo verification (Vision feature print similarity against the reference; optional location radius).
 5. Add richer discovery: search and an admin/CMS for non-technical editors, trail store (IAP / StoreKit), and social share deep links.
 
 ## Credits
 
-Photography from **Wikimedia Commons** under CC BY / CC BY-SA / CC0 / public domain — see [CREDITS.md](CREDITS.md) and the in-app **Credits** screen for author/licence links for all 32 photos. `CREDITS.md` is generated from `docs/content/trails.json` by `scripts/publish_content.py`. Stop coordinates checked against OpenStreetMap via Nominatim. See also the [privacy policy](https://ianchoi319.github.io/postcard-hunt/privacy.html) and [support page](https://ianchoi319.github.io/postcard-hunt/support.html).
+Photography from **Wikimedia Commons** under CC BY / CC BY-SA / CC0 / public domain — see [CREDITS.md](CREDITS.md) and the in-app **Credits** screen for author/licence links for all 32 photos. The Hong Kong Home theme artwork (harbour scene and motif pattern) was created for this project. `CREDITS.md` is generated from `docs/content/trails.json` by `scripts/publish_content.py`. Stop coordinates checked against OpenStreetMap via Nominatim. See also the [privacy policy](https://ianchoi319.github.io/postcard-hunt/privacy.html) and [support page](https://ianchoi319.github.io/postcard-hunt/support.html).

@@ -72,12 +72,16 @@ Apple Maps supplies the in-app map tiles, labels and directions (MapKit). Apple 
 
 Place descriptions were written for this prototype using public information about each neighbourhood (e.g. Mei Ho House's 1954 opening as a resettlement block; Apliu Street's electronics market; Yu Chau Street's bead shops; JCCAC as a former factory arts centre; Tai Kwun as the former Central Police Station compound). **Check opening hours and access before you go** — places change.
 
+## Theme artwork
+
+The Hong Kong Home theme — the golden-hour harbour scene (`theme-hk-scene.png`) and the HK motif pattern (`theme-hk-pattern.png`) — was created for Postcard Hunt. Any future country theme artwork added under `docs/content/themes/` should be original or credited here.
+
 ## Content delivery
 
-Trail copy, stop lists, credits and photos are served from [`docs/content/trails.json`](docs/content/trails.json) on GitHub Pages, so content can be corrected or extended without an app release. This file is generated from that manifest by [`scripts/publish_content.py`](scripts/publish_content.py); edit the manifest, not this file.
+Trail copy, stop lists, credits, photos, country themes and theme artwork are served from [`docs/content/`](docs/content/) on GitHub Pages, so content and themes can be corrected or extended without an app release. This file is generated from the manifest by [`scripts/publish_content.py`](scripts/publish_content.py); edit the manifest, not this file.
 
 ## App
 
-**Postcard Hunt** is a prototype built on 28 December 2026 for testing a first trail experience, then extended to four Hong Kong trails on 29 December 2026. Built with SwiftUI, MapKit and CoreLocation. Icon, layout and copy created for this project.
+**Postcard Hunt** was built on 28 December 2026 for testing a first trail experience, then extended to four Hong Kong trails on 29 December 2026 and a themed, country-aware Home in January 2027. Built with SwiftUI, MapKit and CoreLocation. Icon, layout, theme artwork and copy created for this project.
 
 This is not an official tourism product and is not affiliated with any of the places, venues or brands mentioned.

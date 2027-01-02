@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcard Hunt — Home redesign</title>
+<style>
+  :root {
+    --paper: #F4EAD8;
+    --paperLight: #FBF6EB;
+    --paperDeep: #EADFC9;
+    --ink: #153D35;
+    --inkSoft: #51675E;
+    --orange: #E45B39;
+    --orangeDeep: #BF4528;
+    --gold: #D5AC56;
+    --mint: #DCEAE2;
+    --teal: #1F7767;
+    --card: #FFFCF4;
+    --line: #D8CDB7;
+  }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { margin: 0; padding: 0; background: #111; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    color: var(--ink);
+  }
+  .serif { font-family: "New York", ui-serif, Georgia, "Times New Roman", serif; }
+  .mono { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
+
+  .device {
+    width: 402px;
+    height: 874px;
+    position: relative;
+    overflow: hidden;
+    background-color: #F4E6CF;
+    background-image: url("hk-pattern.svg"), linear-gradient(180deg, #F6E7D1 0%, #F4EAD8 34%, #F2E4CE 100%);
+    background-size: 160px 160px, 100% 100%;
+    background-repeat: repeat, no-repeat;
+    background-position: 0 0, 0 0;
+  }
+  .theme-scene { position: absolute; top: 0; left: 0; width: 402px; height: 300px; z-index: 0; pointer-events: none; }
+  .theme-scene img { width: 100%; height: 100%; display: block; }
+  body.full .device { height: auto; overflow: visible; }
+  .statusbar {
+    height: 54px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    z-index: 5;
+  }
+  .statusbar .time { font-size: 16px; font-weight: 600; letter-spacing: -0.2px; margin-left: 4px; }
+  .island { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 112px; height: 32px; background: #0b0b0b; border-radius: 20px; }
+  .status-right { display: flex; align-items: center; gap: 6px; margin-top: 2px; color: var(--ink); }
+  .status-right svg { display: block; }
+
+  .content { padding: 2px 18px 112px; position: relative; z-index: 1; }
+  body.full .content { padding-bottom: 106px; }
+
+  /* ---------- Header ---------- */
+  .header { display: flex; align-items: center; justify-content: space-between; padding-top: 4px; }
+  .brand-kicker { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 700; letter-spacing: 2.1px; color: var(--ink); }
+  .brand-sub { font-family: "New York", ui-serif, Georgia, serif; font-style: italic; font-size: 11.5px; color: var(--inkSoft); margin-top: 2px; }
+  .header-right { display: flex; align-items: center; gap: 8px; }
+  .collection-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 32px; padding: 0 10px 0 8px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 2px 5px rgba(21,61,53,.06);
+  }
+  .collection-pill svg { color: var(--orange); }
+  .collection-pill .num { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: .2px; color: var(--ink); }
+  .collection-pill .num small { color: var(--inkSoft); font-weight: 500; font-size: 10px; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--card); border: 1px solid var(--line); color: var(--ink);
+    box-shadow: 0 2px 5px rgba(21,61,53,.06);
+  }
+
+  /* ---------- Page title ---------- */
+  .page-title { padding: 10px 0 54px; }
+  .page-title h1 { margin: 0; font-family: "New York", ui-serif, Georgia, serif; font-weight: 500; font-size: 36px; line-height: 1.02; letter-spacing: -0.3px; }
+  .page-title p { margin: 7px 0 0; font-size: 13px; line-height: 1.35; color: var(--inkSoft); font-weight: 500; }
+
+  /* ---------- Hero / current hunt ---------- */
+  .hero-card {
+    margin-top: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 12px 26px rgba(21,61,53,.15), 0 2px 4px rgba(21,61,53,.06);
+  }
+  .hero-photo { height: 214px; position: relative; overflow: hidden; background: var(--paperDeep); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-photo::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(10,26,22,.32) 0%, rgba(10,26,22,0) 34%, rgba(10,26,22,.36) 62%, rgba(10,26,22,.92) 100%);
+  }
+  .hero-top { position: absolute; top: 13px; left: 13px; right: 13px; z-index: 2; display: flex; justify-content: space-between; align-items: center; }
+  .chip-current {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 25px; padding: 0 10px; border-radius: 13px;
+    background: rgba(251,246,235,.94); color: var(--ink);
+    font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 9px; font-weight: 700; letter-spacing: 1.3px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  }
+  .chip-current .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 2px rgba(228,91,57,.2); }
+  .chip-current.complete { color: var(--teal); }
+  .chip-current.complete .dot { background: var(--teal); box-shadow: none; }
+  .trail-tag {
+    display: inline-flex; align-items: center; height: 25px; padding: 0 10px; border-radius: 13px;
+    background: rgba(12,30,26,.58); border: 1px solid rgba(255,250,240,.28); color: #FFF9ED;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 1.6px;
+    backdrop-filter: blur(6px);
+  }
+  .hero-copy { position: absolute; left: 16px; right: 16px; bottom: 13px; z-index: 2; color: #FFFBF2; }
+  .hero-cn { font-size: 12px; font-weight: 600; letter-spacing: 4px; color: rgba(255,251,242,.86); }
+  .hero-title { font-family: "New York", ui-serif, Georgia, serif; font-weight: 500; font-size: 36px; line-height: 1.04; margin-top: 3px; letter-spacing: -0.2px; text-shadow: 0 2px 14px rgba(0,0,0,.28); }
+  .hero-tagline { margin-top: 4px; font-size: 12.5px; font-weight: 500; color: rgba(255,251,242,.92); line-height: 1.3; }
+
+  .hero-body { padding: 11px 16px 12px; }
+  .hero-stats { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .stats-left { display: flex; align-items: center; gap: 12px; color: var(--inkSoft); }
+  .stat { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .stat svg { color: var(--inkSoft); }
+  .terrain-pill { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 1.1px; color: var(--teal); background: var(--mint); border-radius: 9px; padding: 4px 8px; white-space: nowrap; }
+  .hero-divider { height: 1px; background: var(--line); opacity: .8; margin: 9px 0 8px; }
+  .next-row { display: flex; align-items: baseline; gap: 7px; }
+  .next-kicker { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 1.3px; color: var(--orange); white-space: nowrap; }
+  .next-name { font-family: "New York", ui-serif, Georgia, serif; font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .next-count { margin-left: auto; font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 9px; font-weight: 600; letter-spacing: .5px; color: var(--inkSoft); white-space: nowrap; }
+
+  .stamp-row { display: flex; align-items: center; gap: 7px; margin-top: 8px; }
+  .stamp-label { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 1.1px; color: var(--inkSoft); }
+  .tokens { display: flex; align-items: center; gap: 4px; }
+  .token {
+    width: 23px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 9px; font-weight: 700;
+    border: 1.4px dashed rgba(81,103,94,.45); color: var(--inkSoft); background: rgba(251,246,235,.55);
+  }
+  .token.done { background: var(--teal); border: 1.4px solid var(--teal); color: #FFF9EE; }
+  .token.next { border: 1.5px solid var(--orange); color: var(--orangeDeep); background: #FFF4EC; }
+  .token svg { display: block; }
+  .stamp-count { margin-left: auto; font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; color: var(--ink); }
+  .stamp-count small { color: var(--inkSoft); font-weight: 600; font-size: 9.5px; }
+
+  .cta {
+    margin-top: 10px; height: 46px; border-radius: 15px; background: var(--ink); color: #FFF9ED;
+    display: flex; align-items: center; gap: 9px; padding: 0 13px 0 10px;
+    box-shadow: 0 5px 12px rgba(21,61,53,.22);
+  }
+  .cta .play-disc { width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--ink); display: flex; align-items: center; justify-content: center; flex: none; }
+  .cta .label { font-size: 15px; font-weight: 650; letter-spacing: .1px; }
+  .cta .arrow { margin-left: auto; display: flex; }
+  .details-link { margin-top: 9px; text-align: center; font-size: 11.5px; font-weight: 650; color: var(--inkSoft); display: flex; align-items: center; justify-content: center; gap: 3px; }
+  .details-link svg { color: var(--orange); }
+
+  /* ---------- How it works (first-run only) ---------- */
+  .how-strip { display: none; margin-top: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 10px 12px 11px; }
+  body.state-new .how-strip { display: block; }
+  .how-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+  .how-kicker { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 1.3px; color: var(--orange); }
+  .how-hint { font-size: 10px; font-weight: 600; color: var(--inkSoft); }
+  .how-steps { display: flex; gap: 8px; }
+  .how-step { flex: 1; background: var(--paperLight); border: 1px solid rgba(216,205,183,.65); border-radius: 13px; padding: 8px 8px 9px; }
+  .how-num { width: 20px; height: 20px; border-radius: 50%; background: var(--orange); color: #FFF9EE; font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 9.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .how-title { font-family: "New York", ui-serif, Georgia, serif; font-size: 13px; font-weight: 600; margin-top: 6px; color: var(--ink); line-height: 1.15; }
+  .how-detail { font-size: 10px; line-height: 1.3; color: var(--inkSoft); margin-top: 3px; }
+
+  /* ---------- Choose your hunt ---------- */
+  .section { margin-top: 21px; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 10px; }
+  .section-kicker { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 1.5px; color: var(--orange); }
+  .section-title { font-family: "New York", ui-serif, Georgia, serif; font-size: 25px; font-weight: 500; line-height: 1.1; margin-top: 3px; letter-spacing: -0.1px; }
+  .section-count { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 8.5px; font-weight: 700; letter-spacing: .9px; color: var(--inkSoft); padding-bottom: 3px; white-space: nowrap; }
+
+  .trail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .trail-card { background: var(--card); border: 1.3px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 5px 12px rgba(21,61,53,.07); position: relative; }
+  .trail-card.current { border: 1.8px solid var(--orange); box-shadow: 0 7px 16px rgba(228,91,57,.16); }
+  .trail-photo { height: 91px; position: relative; overflow: hidden; background: var(--paperDeep); }
+  .trail-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .trail-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(8,24,20,.28), rgba(8,24,20,0) 55%, rgba(8,24,20,.12)); }
+  .trail-num {
+    position: absolute; left: 8px; top: 8px; z-index: 2; height: 22px; padding: 0 7px; border-radius: 9px;
+    display: inline-flex; align-items: center; background: rgba(12,30,26,.68); color: #FFF9ED;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 9px; font-weight: 700; letter-spacing: 1px;
+    backdrop-filter: blur(4px); border: 1px solid rgba(255,250,240,.22);
+  }
+  .trail-chip {
+    position: absolute; right: 8px; top: 8px; z-index: 2; height: 22px; padding: 0 8px; border-radius: 11px;
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 8px; font-weight: 700; letter-spacing: .9px;
+  }
+  .trail-chip.current { background: var(--orange); color: #FFF9EE; }
+  .trail-chip.new { background: rgba(251,246,235,.94); color: var(--ink); }
+  .trail-chip.done { background: var(--teal); color: #FFF9EE; }
+  .trail-body { padding: 9px 10px 10px; }
+  .trail-title { font-family: "New York", ui-serif, Georgia, serif; font-weight: 600; font-size: 16px; line-height: 1.08; color: var(--ink); min-height: 35px; display: flex; align-items: flex-start; }
+  .trail-meta { font-size: 10.5px; font-weight: 600; color: var(--inkSoft); margin-top: 4px; white-space: nowrap; }
+  .trail-progress { display: flex; align-items: center; gap: 3px; margin-top: 8px; }
+  .mini-token { width: 11px; height: 13px; border-radius: 3.5px; border: 1px dashed rgba(81,103,94,.5); }
+  .mini-token.done { background: var(--teal); border: 1px solid var(--teal); }
+  .trail-count { margin-left: auto; font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 9px; font-weight: 700; color: var(--inkSoft); }
+  .trail-count.current { color: var(--orangeDeep); }
+
+  /* ---------- Collection / player card ---------- */
+  .collection-card {
+    margin-top: 17px; border-radius: 23px; padding: 14px 14px 13px;
+    background: linear-gradient(135deg, #153D35 0%, #1B4A40 100%);
+    color: #FFF9ED; display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 10px 22px rgba(21,61,53,.22);
+    position: relative; overflow: hidden;
+  }
+  .collection-card::after { content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%; background: rgba(213,172,86,.13); right: -60px; top: -72px; }
+  .medallion { width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid rgba(213,172,86,.85); background: rgba(255,250,238,.06); display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; z-index: 1; }
+  .medallion svg { color: var(--gold); }
+  .medallion .amt { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 8px; font-weight: 700; color: var(--gold); margin-top: 2px; letter-spacing: .3px; }
+  .collection-main { flex: 1; min-width: 0; z-index: 1; }
+  .collection-kicker { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 8px; font-weight: 700; letter-spacing: 1.35px; color: var(--gold); }
+  .collection-title { font-family: "New York", ui-serif, Georgia, serif; font-size: 20px; font-weight: 500; margin-top: 2px; line-height: 1.1; color: #FFF9ED; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .progress-track { height: 5px; border-radius: 3px; background: rgba(251,246,235,.17); margin-top: 7px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 16%; background: var(--gold); border-radius: 3px; }
+  .collection-meta { font-size: 10px; font-weight: 500; color: rgba(255,249,237,.72); margin-top: 6px; white-space: nowrap; }
+  .collection-arrow { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,250,238,.1); display: flex; align-items: center; justify-content: center; color: #FFF9ED; flex: none; z-index: 1; }
+
+  .footer { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding: 0 2px; }
+  .footer-note { font-family: "New York", ui-serif, Georgia, serif; font-style: italic; font-size: 11.5px; color: var(--inkSoft); }
+  .footer-links { display: flex; align-items: center; gap: 12px; font-size: 11.5px; font-weight: 650; color: var(--ink); }
+  .footer-links .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--inkSoft); opacity: .6; }
+
+  /* ---------- Tab bar ---------- */
+  .tabbar {
+    position: absolute; left: 18px; right: 18px; bottom: 13px; height: 64px; z-index: 10;
+    background: rgba(251,246,235,.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(216,205,183,.85); border-radius: 32px;
+    box-shadow: 0 10px 26px rgba(21,61,53,.18), inset 0 1px 0 rgba(255,255,255,.7);
+    display: flex; align-items: stretch; padding: 6px;
+  }
+  .tab { flex: 1; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--ink); }
+  .tab svg { display: block; }
+  .tab span { font-size: 10px; font-weight: 600; letter-spacing: .1px; }
+  .tab.active { background: linear-gradient(to bottom, #F9D7C9 0%, #F3C0AC 100%); color: var(--orangeDeep); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.6v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.15" fill="currentColor"/></symbol>
+    <symbol id="i-stamp" viewBox="0 0 24 24"><rect x="4.5" y="3.8" width="15" height="16.4" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2.4 2.1"/><rect x="8.2" y="8.3" width="7.6" height="7.6" rx="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.6-5.5 6.6-10.6A6.6 6.6 0 0 0 5.4 10.4C5.4 15.5 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.4" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13.2" cy="4.5" r="1.8" fill="currentColor"/><path d="M12.6 8.1l-1.8 4.6 2.5 2.4.7 5.4M10.8 12.7l-3.2 5M12.6 8.1l3.4 2 1.5 3.1M15.2 20.5l-2.3-4.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.4V12l3.1 1.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14.5M13 6.2l5.8 5.8-5.8 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-small" viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.5L18 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19.2 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.5v13l10.2-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="7.2" y="3.6" width="13.2" height="13.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.6" y="7.2" width="13.6" height="13.2" rx="2.7" fill="var(--paperLight)" stroke="currentColor" stroke-width="1.8"/><path d="M6.4 16.7l3-3 2.4 2.4 1.9-1.9 2.6 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.6" cy="11" r="1.15" fill="currentColor"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3.6 6.2l5.3-2 6.2 2.2 5.3-2v13.4l-5.3 2-6.2-2.2-5.3 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.9 4.2v13.4M15.1 6.4v13.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-rosette" viewBox="0 0 24 24"><circle cx="12" cy="9.4" r="5.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.6 2"/><circle cx="12" cy="9.4" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.6 14.2L7.4 21l4.6-2.6L16.6 21l-1.2-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.8" y="6" width="3" height="6" rx="1" fill="currentColor"/><rect x="9.6" y="3.4" width="3" height="8.6" rx="1" fill="currentColor"/><rect x="14.4" y="0.8" width="3" height="11.2" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 18 13"><path d="M1.2 4.6a12 12 0 0 1 15.6 0M3.9 7.3a8 8 0 0 1 10.2 0M6.7 9.9a4 4 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 27 13"><rect x="1" y="1" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/><rect x="3" y="3" width="17" height="7" rx="1.8" fill="currentColor"/><path d="M24.6 4.4v4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".5"/></symbol>
+  </defs>
+</svg>
+
+<div class="device">
+  <div class="theme-scene"><img src="hk-scene.svg" alt=""></div>
+  <div class="statusbar">
+    <div class="time">9:41</div>
+    <div class="island"></div>
+    <div class="status-right">
+      <svg width="18" height="12"><use href="#i-signal"/></svg>
+      <svg width="18" height="13"><use href="#i-wifi"/></svg>
+      <svg width="27" height="13"><use href="#i-battery"/></svg>
+    </div>
+  </div>
+
+  <main class="content">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <div class="brand-kicker">POSTCARD HUNT</div>
+        <div class="brand-sub">Field notes from Hong Kong</div>
+      </div>
+      <div class="header-right">
+        <div class="collection-pill">
+          <svg width="14" height="14"><use href="#i-stamp"/></svg>
+          <span class="num"><span id="chipCount">5</span><small>/31</small></span>
+        </div>
+        <div class="icon-btn"><svg width="19" height="19"><use href="#i-info"/></svg></div>
+      </div>
+    </div>
+
+    <!-- Page title -->
+    <div class="page-title">
+      <h1>Your next hunt</h1>
+      <p>Follow the clues. Snap a postcard. Keep the stamp.</p>
+    </div>
+
+    <!-- Hero: current hunt -->
+    <div class="hero-card">
+      <div class="hero-photo">
+        <img src="../../docs/content/images/hero-shamshuipo.jpg" alt="Sham Shui Po">
+        <div class="hero-top">
+          <div class="chip-current" id="heroStateChip"><span class="dot"></span><span id="heroStateLabel">CURRENT HUNT</span></div>
+          <div class="trail-tag">TRAIL 001</div>
+        </div>
+        <div class="hero-copy">
+          <div class="hero-cn">深水埗</div>
+          <div class="hero-title">Sham Shui Po</div>
+          <div class="hero-tagline">Markets, makers and a hill above the city.</div>
+        </div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-stats">
+          <div class="stats-left">
+            <span class="stat"><svg width="13" height="13"><use href="#i-pin"/></svg>8 stops</span>
+            <span class="stat"><svg width="13" height="13"><use href="#i-walk"/></svg>2.3 km</span>
+            <span class="stat"><svg width="13" height="13"><use href="#i-clock"/></svg>2–3 hrs</span>
+          </div>
+          <span class="terrain-pill">EASY</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="next-row">
+          <span class="next-kicker">NEXT STOP</span>
+          <span class="next-name" id="nextStop">04 · Tai Nan Street</span>
+          <span class="next-count" id="nextCount">3 of 8 done</span>
+        </div>
+        <div class="stamp-row">
+          <span class="stamp-label">STAMPS</span>
+          <div class="tokens" id="heroTokens"></div>
+          <span class="stamp-count"><span id="heroCount">3</span><small>/8</small></span>
+        </div>
+        <div class="cta">
+          <span class="play-disc"><svg width="14" height="14"><use href="#i-play"/></svg></span>
+          <span class="label" id="ctaLabel">Continue hunt</span>
+          <span class="arrow"><svg width="19" height="19"><use href="#i-arrow"/></svg></span>
+        </div>
+        <div class="details-link">View trail details <svg width="11" height="11"><use href="#i-chevron"/></svg></div>
+      </div>
+    </div>
+
+    <!-- First-run help -->
+    <div class="how-strip">
+      <div class="how-head">
+        <span class="how-kicker">HOW A HUNT WORKS</span>
+        <span class="how-hint">Three steps, one afternoon</span>
+      </div>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-num">1</div>
+          <div class="how-title">Pick a hunt</div>
+          <div class="how-detail">Choose a trail below.</div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">2</div>
+          <div class="how-title">Follow the clue</div>
+          <div class="how-detail">Find the view and shoot.</div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">3</div>
+          <div class="how-title">Keep the stamp</div>
+          <div class="how-detail">Claim it, fill your book.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Choose your hunt -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">CHOOSE YOUR HUNT</div>
+          <div class="section-title">Pick your next trail</div>
+        </div>
+        <div class="section-count">4 TRAILS · 31 STOPS</div>
+      </div>
+      <div class="trail-grid" id="trailGrid"></div>
+    </section>
+
+    <!-- Collection card -->
+    <div class="collection-card">
+      <div class="medallion">
+        <svg width="18" height="18"><use href="#i-stamp"/></svg>
+        <span class="amt" id="medalAmt">5/31</span>
+      </div>
+      <div class="collection-main">
+        <div class="collection-kicker">YOUR COLLECTION</div>
+        <div class="collection-title" id="rankTitle">Postcard Hunter</div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="collection-meta" id="collectionMeta">5 of 31 postcards · 0 of 4 hunts complete</div>
+      </div>
+      <div class="collection-arrow"><svg width="15" height="15"><use href="#i-chevron"/></svg></div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-note">Made for slow afternoons.</span>
+      <div class="footer-links"><span>How it works</span><span class="sep"></span><span>Credits &amp; sources</span></div>
+    </div>
+  </main>
+
+  <nav class="tabbar">
+    <div class="tab active"><svg width="22" height="22"><use href="#i-photo"/></svg><span>Hunt</span></div>
+    <div class="tab"><svg width="22" height="22"><use href="#i-map"/></svg><span>Map</span></div>
+    <div class="tab"><svg width="22" height="22"><use href="#i-rosette"/></svg><span>Stamps</span></div>
+  </nav>
+</div>
+
+<script>
+  const trailData = {
+    1: { title: "Sham Shui Po", cn: "深水埗", meta: "8 stops · 2.3 km · Easy", stops: 8, img: "hero-shamshuipo.jpg" },
+    2: { title: "Central & Sheung Wan", meta: "8 stops · 2.1 km · Steps", stops: 8, img: "stop-csw-westernmarket.jpg" },
+    3: { title: "Yau Ma Tei & Jordan", meta: "8 stops · 1.9 km · Flat", stops: 8, img: "stop-ymt-templestreet.jpg" },
+    4: { title: "Kowloon City", meta: "7 stops · 2.8 km · Flat", stops: 7, img: "stop-kcc-walledcity.jpg" },
+  };
+  const states = {
+    active: {
+      totalStamps: 5, totalStops: 31, completedHunts: 0,
+      rank: "Postcard Hunter",
+      current: { done: 3, stops: 8, next: "04 · Tai Nan Street", cta: "Continue hunt", chip: "CURRENT HUNT" },
+      trails: [
+        { n: 1, done: 3, status: "current" },
+        { n: 2, done: 1, status: null },
+        { n: 3, done: 1, status: null },
+        { n: 4, done: 0, status: "new" },
+      ],
+    },
+    new: {
+      totalStamps: 0, totalStops: 31, completedHunts: 0,
+      rank: "Curious Wanderer",
+      current: { done: 0, stops: 8, next: "01 · Apliu Street", cta: "Start the hunt", chip: "CURRENT HUNT" },
+      trails: [
+        { n: 1, done: 0, status: "current" },
+        { n: 2, done: 0, status: "new" },
+        { n: 3, done: 0, status: "new" },
+        { n: 4, done: 0, status: "new" },
+      ],
+    },
+  };
+  const params = new URLSearchParams(location.search);
+  const stateName = params.get("state") === "new" ? "new" : "active";
+  if (stateName === "new") document.body.classList.add("state-new");
+  const state = states[stateName];
+
+  // Header chip
+  document.getElementById("chipCount").textContent = state.totalStamps;
+  // Hero copy
+  document.getElementById("heroStateLabel").textContent = state.current.chip;
+  document.getElementById("nextStop").textContent = state.current.next;
+  document.getElementById("nextCount").textContent = state.current.done > 0 ? `${state.current.done} of ${state.current.stops} done` : `${state.current.stops} stops to go`;
+  document.getElementById("ctaLabel").textContent = state.current.cta;
+  document.getElementById("heroCount").textContent = state.current.done;
+
+  // Hero stamp tokens
+  const heroTokens = document.getElementById("heroTokens");
+  heroTokens.innerHTML = "";
+  for (let i = 1; i <= state.current.stops; i++) {
+    const t = document.createElement("div");
+    t.className = "token" + (i <= state.current.done ? " done" : (i === state.current.done + 1 ? " next" : ""));
+    if (i <= state.current.done) {
+      t.innerHTML = '<svg width="11" height="11"><use href="#i-check"/></svg>';
+    } else {
+      t.textContent = String(i).padStart(2, "0");
+    }
+    heroTokens.appendChild(t);
+  }
+
+  // Trail cards
+  const grid = document.getElementById("trailGrid");
+  grid.innerHTML = "";
+  state.trails.forEach(t => {
+    const d = trailData[t.n];
+    const card = document.createElement("div");
+    card.className = "trail-card" + (t.status === "current" ? " current" : "");
+    let chip = "";
+    if (t.status === "current") chip = '<div class="trail-chip current">CURRENT</div>';
+    else if (t.status === "new") chip = '<div class="trail-chip new">NEW</div>';
+    else if (t.status === "done") chip = '<div class="trail-chip done">DONE</div>';
+    let pips = "";
+    for (let i = 1; i <= d.stops; i++) pips += `<span class="mini-token${i <= t.done ? " done" : ""}"></span>`;
+    card.innerHTML = `
+      <div class="trail-photo">
+        <img src="../../docs/content/images/${d.img}" alt="${d.title}">
+        <div class="trail-num">${String(t.n).padStart(3, "0")}</div>
+        ${chip}
+      </div>
+      <div class="trail-body">
+        <div class="trail-title">${d.title}</div>
+        <div class="trail-meta">${d.meta}</div>
+        <div class="trail-progress">${pips}<span class="trail-count${t.status === "current" ? " current" : ""}">${t.done}/${d.stops}</span></div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  // Collection card
+  document.getElementById("medalAmt").textContent = `${state.totalStamps}/${state.totalStops}`;
+  document.getElementById("rankTitle").textContent = state.rank;
+  document.getElementById("progressFill").style.width = `${Math.max(4, Math.round(state.totalStamps / state.totalStops * 100))}%`;
+  document.getElementById("collectionMeta").textContent = `${state.totalStamps} of ${state.totalStops} postcards · ${state.completedHunts} of 4 hunts complete`;
+
+  // Render "full" layout if requested
+  if (params.get("full") === "1") document.body.classList.add("full");
+</script>
+</body>
+</html>

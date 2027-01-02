@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="300" viewBox="0 0 402 300">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CCA2"/>
+      <stop offset=".42" stop-color="#F8E2C4"/>
+      <stop offset=".74" stop-color="#F6E7D0"/>
+      <stop offset="1" stop-color="#F4E6CF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#F6B46C" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#F5B877" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#F5B877" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7FA99E" stop-opacity=".9"/>
+      <stop offset=".55" stop-color="#AFCBC0" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#F4E6CF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4E6CF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F4E6CF" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sunset sky -->
+  <rect width="402" height="300" fill="url(#sky)"/>
+
+  <!-- sun -->
+  <circle cx="314" cy="112" r="78" fill="url(#sunGlow)"/>
+  <circle cx="314" cy="112" r="33" fill="#F2A15B" opacity=".86"/>
+
+  <!-- clouds -->
+  <g fill="#FFF9EC" opacity=".58">
+    <path d="M32 55 q9 -12 24 -8 q10 -10 25 -2 q13 -2 17 8 q-32 7 -66 2 z"/>
+    <path d="M196 33 q7 -9 17 -6 q7 -8 18 -2 q10 -1 12 6 q-23 5 -47 2 z" opacity=".7"/>
+    <path d="M248 76 q6 -8 14 -5 q6 -6 15 -1 q8 -1 10 5 q-20 4 -39 1 z" opacity=".5"/>
+  </g>
+
+  <!-- birds -->
+  <g fill="none" stroke="#39655A" stroke-width="1.2" stroke-linecap="round" opacity=".48">
+    <path d="M58 100 q4 -4 8 0 q4 -4 8 0"/>
+    <path d="M86 86 q3 -3 6 0 q3 -3 6 0"/>
+    <path d="M236 58 q3 -3 6 0 q3 -3 6 0" opacity=".7"/>
+  </g>
+
+  <!-- far ridge (Victoria Peak / Kowloon hills) -->
+  <path d="M0 215 C34 207 56 196 82 198 C108 200 128 185 158 177 C186 170 210 188 236 194 C268 201 304 183 338 179 C360 176 384 172 402 166 L402 245 L0 245 Z" fill="#B3C9BA" opacity=".78"/>
+  <path d="M0 224 C44 216 74 210 106 212 C138 214 164 201 196 199 C234 197 260 208 298 213 C334 217 368 208 402 203 L402 252 L0 252 Z" fill="#93B1A3" opacity=".6"/>
+
+  <!-- Hong Kong skyline silhouette (compressed vertically so tower tops sit below the subtitle) -->
+  <g transform="translate(0 228) scale(1 0.68) translate(0 -228)">
+  <g fill="#1E4A40" opacity=".9">
+    <!-- low rises, left -->
+    <rect x="0" y="199" width="16" height="29"/>
+    <rect x="16" y="192" width="14" height="36"/>
+    <rect x="30" y="201" width="15" height="27"/>
+    <rect x="47" y="186" width="14" height="42"/>
+    <rect x="61" y="197" width="13" height="31"/>
+    <rect x="74" y="202" width="10" height="26"/>
+
+    <!-- Bank of China Tower -->
+    <path d="M88 228 L88 176 L99 160 L110 176 L110 228 Z"/>
+    <path d="M99 160 L99 147 L101 147 L101 160 Z"/>
+    <g stroke="#F6E7CE" stroke-width=".8" opacity=".5" fill="none">
+      <path d="M99 160 V226"/>
+      <path d="M88 196 L110 180 M88 212 L110 196 M88 180 L110 196 M88 196 L110 212"/>
+    </g>
+
+    <!-- IFC 2 -->
+    <path d="M116 228 L116 181 L119 174 L124 169 L128 163 L132 169 L135 174 L135 228 Z"/>
+    <path d="M128 163 L128 150" stroke="#1E4A40" stroke-width="1.8"/>
+    <g stroke="#F3D9AC" stroke-width=".8" opacity=".4">
+      <path d="M121 180 V223 M125 172 V223 M131 172 V223"/>
+    </g>
+
+    <!-- The Center -->
+    <rect x="139" y="175" width="10" height="53"/>
+    <g stroke="#F3D9AC" stroke-width="1" opacity=".42">
+      <path d="M142 180 V223 M146 180 V223"/>
+    </g>
+
+    <!-- Central Plaza -->
+    <path d="M153 228 L153 184 L160 170 L167 184 L167 228 Z"/>
+    <path d="M160 170 L160 158" stroke="#1E4A40" stroke-width="1.8"/>
+
+    <!-- mid rises -->
+    <rect x="170" y="191" width="13" height="37"/>
+    <rect x="186" y="184" width="12" height="44"/>
+    <rect x="201" y="194" width="16" height="34"/>
+    <rect x="221" y="188" width="12" height="40"/>
+
+    <!-- right cluster -->
+    <rect x="276" y="193" width="13" height="35"/>
+    <rect x="293" y="181" width="15" height="47"/>
+    <rect x="312" y="199" width="12" height="29"/>
+    <rect x="329" y="186" width="17" height="42"/>
+    <rect x="351" y="193" width="14" height="35"/>
+    <rect x="369" y="203" width="13" height="25"/>
+    <rect x="384" y="197" width="18" height="31"/>
+  </g>
+
+  <!-- warm window glints -->
+  <g fill="#F6D9A6" opacity=".55">
+    <rect x="20" y="197" width="2" height="2"/><rect x="26" y="203" width="2" height="2"/>
+    <rect x="52" y="191" width="2" height="2"/><rect x="57" y="198" width="2" height="2"/>
+    <rect x="174" y="196" width="2" height="2"/><rect x="176" y="204" width="2" height="2"/>
+    <rect x="191" y="190" width="2" height="2"/><rect x="193" y="198" width="2" height="2"/>
+    <rect x="299" y="187" width="2" height="2"/><rect x="303" y="196" width="2" height="2"/>
+    <rect x="335" y="192" width="2" height="2"/><rect x="339" y="200" width="2" height="2"/>
+  </g>
+  </g>
+
+  <!-- observation wheel (unscaled, sits at the waterfront) -->
+  <g stroke="#1E4A40" fill="none">
+    <circle cx="257" cy="213" r="13" stroke-width="1.7"/>
+    <circle cx="257" cy="213" r="2.1" fill="#1E4A40" stroke="none"/>
+    <path d="M257 200 V226 M244 213 H270 M248 204 L266 222 M266 204 L248 222" stroke-width=".85"/>
+    <path d="M250 230 L257 224 L264 230" stroke-width="1.3"/>
+  </g>
+
+  <!-- harbour water -->
+  <rect x="0" y="224" width="402" height="76" fill="url(#water)"/>
+
+  <!-- sun reflection -->
+  <g fill="none" stroke="#F5C583" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <path d="M300 231 H326"/>
+    <path d="M305 237 H322" opacity=".7"/>
+    <path d="M300 243 H318" opacity=".45"/>
+  </g>
+
+  <!-- harbour ripples -->
+  <g fill="none" stroke="#F9F2E3" stroke-width="1.3" stroke-linecap="round" opacity=".55">
+    <path d="M10 234 q10 -4 20 0 t20 0 t20 0"/>
+    <path d="M100 240 q10 -4 20 0 t20 0"/>
+    <path d="M168 232 q9 -4 18 0 t18 0"/>
+    <path d="M338 236 q9 -4 18 0 t18 0"/>
+    <path d="M250 246 q10 -4 20 0 t20 0" opacity=".6"/>
+  </g>
+
+  <!-- red-sail junk boat -->
+  <g>
+    <!-- reflection -->
+    <path d="M46 231 Q62 236 88 232" fill="none" stroke="#1E4A40" stroke-width="2" opacity=".22" stroke-linecap="round"/>
+    <!-- hull -->
+    <path d="M38 224 Q50 234 92 230 L86 238 H48 Q41 232 38 224 Z" fill="#173F37"/>
+    <path d="M48 229 Q62 233 82 231" fill="none" stroke="#D5AC56" stroke-width="1.2" opacity=".8"/>
+    <!-- masts -->
+    <path d="M60 224 V196 M76 224 V199" stroke="#173F37" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- main sail -->
+    <path d="M63 199 C76 193 88 198 92 214 C85 222 74 224 63 224 Z" fill="#D95838"/>
+    <path d="M63 199 C76 193 88 198 92 214 C85 222 74 224 63 224 Z" fill="none" stroke="#B7442A" stroke-width="1" opacity=".7"/>
+    <g stroke="#F8E9CF" stroke-width=".9" opacity=".75" fill="none">
+      <path d="M64 204 H90 M64 210 H91 M64 216 H90 M64 222 H86"/>
+    </g>
+    <!-- rear sail -->
+    <path d="M52 203 C58 199 65 201 67 215 C64 221 58 223 52 223 Z" fill="#C24A2D"/>
+    <g stroke="#F8E9CF" stroke-width=".8" opacity=".65" fill="none">
+      <path d="M53 208 H66 M53 214 H66 M53 220 H65"/>
+    </g>
+    <!-- little flag -->
+    <path d="M60 196 L68 193 L60 190 Z" fill="#D5AC56"/>
+  </g>
+
+  <!-- star ferry (right) -->
+  <g>
+    <path d="M298 233 H338 L333 241 H303 Z" fill="#F7F1E3"/>
+    <path d="M302 228 H334 L338 233 H298 Z" fill="#2E6C5E"/>
+    <rect x="306" y="224" width="24" height="5" rx="1.5" fill="#F7F1E3"/>
+    <rect x="309" y="226" width="4" height="3" fill="#2E6C5E"/>
+    <rect x="316" y="226" width="4" height="3" fill="#2E6C5E"/>
+    <rect x="323" y="226" width="4" height="3" fill="#2E6C5E"/>
+    <path d="M300 243 q12 4 24 0 q8 3 14 0" fill="none" stroke="#F9F2E3" stroke-width="1.2" opacity=".6"/>
+  </g>
+
+  <!-- fade into page base -->
+  <rect x="0" y="254" width="402" height="46" fill="url(#fade)"/>
+</svg>
